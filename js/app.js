@@ -1,0 +1,288 @@
+{
+/* ---------- estado ---------- */
+const KEY = "trilha-ia:progresso";
+const C = {};
+TRILHA.forEach(t => t.c.forEach(c => { c.et = t; C[c.id] = c; }));
+const S = { v: 1, done: {}, fim: {}, proj: {}, nome: AUTOR || "" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+const got = id => (S.done[id] || []).length;
+const cPct = c => pct(got(c.id), c.l.length);
+const etCount = t => { let a = 0, b = 0; t.c.forEach(c => { a += got(c.id); b += c.l.length; }); return [a + (S.proj[t.id] ? 1 : 0), b + 1]; };
+const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const mesAno = s => { const [y, m] = s.split("-").map(Number); return MES[m - 1] + " " + y; };
+
+function clean(o) {
+  const out = { v: 1, done: {}, fim: {}, proj: {}, nome: typeof o.nome === "string" ? o.nome.slice(0, 120) : S.nome };
+  for (const id in (o.done || {})) if (C[id] && Array.isArray(o.done[id])) out.done[id] = [...new Set(o.done[id].filter(n => Number.isInteger(n) && n >= 0 && n < C[id].l.length))].sort((a, b) => a - b);
+  for (const id in (o.fim || {})) if (C[id] && /^\d{4}-\d{2}-\d{2}$/.test(o.fim[id])) out.fim[id] = o.fim[id];
+  for (const id in (o.proj || {})) if (TRILHA.some(t => t.id === id)) out.proj[id] = !!o.proj[id];
+  return out;
+}
+function load() {
+  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) Object.assign(S, clean(o)); } catch (e) {}
+}
+let salvoOk = true;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); salvoOk = true; } catch (e) { salvoOk = false; }
+  $("bk").value = JSON.stringify(S);
+}
+
+/* ---------- desenho da lista ---------- */
+function render() {
+  $("lista").innerHTML = TRILHA.map(t => `
+  <section class="etapa" id="etapa-${t.n}">
+   <aside>
+    <p class="etq">Etapa ${t.n} de ${TRILHA.length}</p>
+    <h2>${esc(t.t)}</h2>
+    <p class="quando">${esc(t.q)}</p>
+    <span class="pct" data-tp="${t.n}">0%</span>
+    <div class="bar" data-tb="${t.n}"><em style="width:0"></em></div>
+    <p class="obj">${esc(t.g)}</p>
+    ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
+   </aside>
+   <div class="cursos">
+    ${t.c.map(c => `
+    <article class="curso" id="curso-${c.id}">
+     <div class="ch"><h3>${esc(c.t)}</h3><span class="num" data-cp="${c.id}">0%</span></div>
+     <p class="meta">${esc(c.i)} · ${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}${c.h ? ` · cerca de ${String(c.h).replace(".", ",")}h` : ""}${c.u ? ` · <a href="${esc(c.u)}" target="_blank" rel="noopener">${c.u.includes("youtu") ? "Abrir no YouTube" : "Abrir o curso"}</a>` : ""}</p>
+     <div class="bar" data-cb="${c.id}"><em style="width:0"></em></div>
+     <details data-d="${c.id}">
+      <summary>Aulas</summary>
+      <ul class="aulas">${c.l.map((l, k) => `<li><label class="chk" data-li="${c.id}:${k}"><input type="checkbox" data-c="${c.id}" data-k="${k}"><span>${esc(l)}</span></label></li>`).join("")}</ul>
+      ${c.x ? `<p class="nota">${esc(c.x)}</p>` : ""}
+     </details>
+     <div class="acoes" data-ca="${c.id}"></div>
+     <div class="cert" data-cx="${c.id}"></div>
+    </article>`).join("")}
+    <div class="proj"><label class="chk"><input type="checkbox" data-p="${t.id}"><span><b>Projeto ${t.n === TRILHA.length ? "final" : "da etapa"}:</b> ${esc(t.p)}</span></label>${t.gh ? `<a class="ver" href="${esc(t.gh)}" target="_blank" rel="noopener">Ver meu projeto no GitHub</a>` : ""}</div>
+   </div>
+  </section>`).join("");
+  $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}"><p>Etapa ${t.n} · ${esc(c.i)}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></article>`).join("")).join("");
+  const nc = TRILHA.reduce((s, t) => s + t.c.length, 0);
+  $("autor").hidden = !AUTOR; if (AUTOR) $("autor").textContent = "Trilha de estudos de " + AUTOR;
+  document.querySelector(".lead").textContent = `${TRILHA.length} etapas, ${nc} cursos e ${TRILHA.length} projetos práticos, ${PERIODO}. Aulas de universidades e canais de referência, marcadas uma a uma.`;
+  update();
+}
+
+function update() {
+  let A = 0, B = 0, L = 0, LT = 0, CC = 0, PP = 0;
+  TRILHA.forEach(t => {
+    const [a, b] = etCount(t); A += a; B += b; const p = pct(a, b);
+    const tp = document.querySelector(`[data-tp="${t.n}"]`); tp.textContent = p + "%"; tp.classList.toggle("ok", p === 100);
+    const tb = document.querySelector(`[data-tb="${t.n}"]`); tb.firstElementChild.style.width = p + "%"; tb.classList.toggle("ok", p === 100);
+    document.querySelector(`[data-p="${t.id}"]`).checked = !!S.proj[t.id];
+    if (S.proj[t.id]) PP++;
+    t.c.forEach(c => {
+      const p2 = cPct(c), set = new Set(S.done[c.id] || []);
+      L += set.size; LT += c.l.length; if (p2 === 100) CC++;
+      const cp = document.querySelector(`[data-cp="${c.id}"]`); cp.textContent = p2 + "%"; cp.classList.toggle("ok", p2 === 100);
+      const cb = document.querySelector(`[data-cb="${c.id}"]`); cb.firstElementChild.style.width = p2 + "%"; cb.classList.toggle("ok", p2 === 100);
+      c.l.forEach((_, k) => { const lab = document.querySelector(`[data-li="${c.id}:${k}"]`), on = set.has(k); lab.firstElementChild.checked = on; lab.classList.toggle("on", on); });
+      const ac = document.querySelector(`[data-ca="${c.id}"]`);
+      const want = set.size ? "" : "none";
+      if (ac.dataset.st !== want) { ac.dataset.st = want; ac.innerHTML = want ? `<button class="btn linha" type="button" data-all="${c.id}">Marcar todas como assistidas</button>` : ""; }
+      const falta = c.l.length - set.size, livre = falta === 0;
+      const cx = document.querySelector(`[data-cx="${c.id}"]`);
+      cx.classList.toggle("livre", livre);
+      cx.innerHTML = SELO(livre) + `<div><b>${livre ? "Certificado liberado" : "Certificado do curso"}</b><small>${livre ? "Concluído em " + dataExt(S.fim[c.id]) + ". Gere a imagem e o texto para o LinkedIn." : "Libera ao concluir 100% do curso. " + (falta === 1 ? "Falta 1 aula." : "Faltam " + falta + " aulas.")}</small></div><button class="btn${livre ? "" : " linha"}" type="button" data-cert="${c.id}"${livre ? "" : " disabled"}>Gerar certificado</button>`;
+      const cl = document.querySelector(`[data-cl="${c.id}"]`); cl.classList.toggle("livre", livre);
+      const cbl = document.querySelector(`[data-cbl="${c.id}"]`); cbl.firstElementChild.style.width = p2 + "%"; cbl.classList.toggle("ok", livre);
+      document.querySelector(`[data-cst="${c.id}"]`).textContent = livre ? "Concluído em " + dataExt(S.fim[c.id]) : p2 + "% · " + (falta === 1 ? "falta 1 aula" : "faltam " + falta + " aulas");
+      const cbt = document.querySelector(`[data-cbt="${c.id}"]`), wb = livre ? "y" : "n";
+      if (cbt.dataset.st !== wb) { cbt.dataset.st = wb; cbt.innerHTML = livre ? `<button class="btn" type="button" data-cert="${c.id}">Gerar certificado</button>` : `<a class="btn linha" style="display:inline-grid;place-items:center;text-decoration:none" href="#curso-${c.id}">Ir para o curso</a>`; }
+    });
+  });
+  $("sTot").textContent = pct(A, B) + "%";
+  $("sAulas").textContent = L; $("sAulasT").textContent = "de " + LT + " aulas assistidas";
+  $("sCursos").textContent = CC + " de " + TRILHA.reduce((s, t) => s + t.c.length, 0);
+  $("sProj").textContent = PP + " de " + TRILHA.length;
+  $("certN").textContent = CC === 0 ? "Nenhum certificado liberado ainda. Cada curso concluído libera o seu." : CC === 1 ? "1 certificado liberado." : CC + " certificados liberados.";
+  const nx = proxima();
+  if (nx) { $("proxT").textContent = nx.c.t + ": " + nx.c.l[nx.k]; $("proxB").hidden = false; }
+  else { $("proxT").textContent = "Todas as aulas assistidas. Parabéns!"; $("proxB").hidden = true; }
+  drawMap();
+}
+function proxima() { for (const t of TRILHA) for (const c of t.c) { const s = new Set(S.done[c.id] || []); for (let k = 0; k < c.l.length; k++) if (!s.has(k)) return { c, k }; } return null; }
+
+const SELO = on => `<svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 26 L9 38 L15 35 L18 39 L21 28 Z M27 26 L31 38 L25 35 L22 39 L19 28 Z" fill="${on ? "#2fa56c" : "#3a3f4c"}"/><circle cx="20" cy="17" r="13" fill="${on ? "#4fd894" : "#272b36"}"/><circle cx="20" cy="17" r="9" fill="none" stroke="${on ? "#06140c" : "#5b6170"}" stroke-width="2"/>${on ? '<path d="M15.5 17.2 L18.8 20.4 L24.8 13.8" fill="none" stroke="#06140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="16.5" y="16" width="7" height="6" rx="1" fill="#5b6170"/><path d="M17.8 16 V14 a2.2 2.2 0 0 1 4.4 0 V16" fill="none" stroke="#5b6170" stroke-width="1.6"/>'}</svg>`;
+
+/* ---------- mapa da linha ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const svg = $("mapa");
+function drawMap() {
+  const w = svg.clientWidth || 800;
+  const n = TRILHA.length;
+  const cols = w < 520 ? 3 : w < 900 ? 4 : 6;
+  const rows = Math.ceil(n / cols);
+  const cw = w / cols, rh = w < 520 ? 116 : 124, top = 34;
+  const h = top + (rows - 1) * rh + 74;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("height", h);
+  const pts = TRILHA.map((t, i) => { const r = Math.floor(i / cols), c = i % cols, cc = r % 2 ? cols - 1 - c : c; return { x: cw * (cc + .5), y: top + r * rh }; });
+  const segs = [`M${pts[0].x} ${pts[0].y}`];
+  const off = Math.min(cw * .45, 46);
+  for (let i = 1; i < n; i++) {
+    const a = pts[i - 1], b = pts[i];
+    if (a.y === b.y) segs.push(`L${b.x} ${b.y}`);
+    else { const dir = a.x > w / 2 ? 1 : -1; segs.push(`C${a.x + dir * off} ${a.y} ${b.x + dir * off} ${b.y} ${b.x} ${b.y}`); }
+  }
+  const d = segs.join(" ");
+  // comprimento até cada estação
+  const tmp = document.createElementNS(NS, "path"); svg.innerHTML = ""; svg.appendChild(tmp);
+  const lens = pts.map((_, i) => { tmp.setAttribute("d", segs.slice(0, i + 1).join(" ")); return i ? tmp.getTotalLength() : 0; });
+  svg.removeChild(tmp);
+  // até onde a linha acende
+  const prog = TRILHA.map(t => { const [a, b] = etCount(t); return a / b; });
+  let cur = prog.findIndex(p => p < 1); if (cur < 0) cur = n - 1;
+  let fill;
+  if (prog.every(p => p === 1)) fill = lens[n - 1];
+  else fill = lens[cur] + (cur < n - 1 ? (lens[cur + 1] - lens[cur]) * prog[cur] : 0);
+  const total = lens[n - 1];
+  const R = w < 520 ? 17 : 20, circ = 2 * Math.PI * R;
+  const fs = w < 520 ? 13 : 14;
+  let html = `<path d="${d}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6" stroke-linecap="round"/>`;
+  html += `<path d="${d}" fill="none" stroke="#4fd894" stroke-width="6" stroke-linecap="round" stroke-dasharray="${fill} ${total + 10}"/>`;
+  TRILHA.forEach((t, i) => {
+    const p = pts[i], pr = prog[i], done = pr === 1, here = i === cur && !done;
+    html += `<a href="#etapa-${t.n}" aria-label="Etapa ${t.n}, ${esc(t.t)}, ${Math.round(pr * 100)}% concluída">`;
+    if (here) html += `<circle class="pulso" cx="${p.x}" cy="${p.y}" r="22" fill="none" stroke="#4fd894" stroke-width="2"/>`;
+    html += `<circle class="base" cx="${p.x}" cy="${p.y}" r="${R}" fill="${done ? "#4fd894" : "#07080b"}" stroke="${done || here ? "#4fd894" : "rgba(255,255,255,.3)"}" stroke-width="2"/>`;
+    if (!done && pr > 0) html += `<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="none" stroke="#4fd894" stroke-width="4" stroke-dasharray="${circ * pr} ${circ}" transform="rotate(-90 ${p.x} ${p.y})"/>`;
+    html += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-size="${fs + 1}" font-weight="600" fill="${done ? "#06140c" : "#fff"}">${t.n}</text>`;
+    html += `<text x="${p.x}" y="${p.y + R + 22}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#fff">${esc(t.s)}</text>`;
+    html += `<text x="${p.x}" y="${p.y + R + 40}" text-anchor="middle" font-size="13" fill="#9aa1b2">${mesAno(t.ini)}</text></a>`;
+  });
+  svg.innerHTML = html;
+}
+const ro = new ResizeObserver(() => drawMap()); ro.observe(svg);
+
+/* ---------- eventos ---------- */
+function saveCourse(id) {
+  const c = C[id];
+  if (got(id) === c.l.length) { if (!S.fim[id]) S.fim[id] = hoje(); } else delete S.fim[id];
+  save();
+}
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.c) {
+    const id = el.dataset.c, k = +el.dataset.k, s = new Set(S.done[id] || []);
+    el.checked ? s.add(k) : s.delete(k); S.done[id] = [...s].sort((a, b) => a - b); saveCourse(id); update();
+  } else if (el.dataset.p) { S.proj[el.dataset.p] = el.checked; save(); update(); }
+});
+$("nome").addEventListener("input", e => { S.nome = e.target.value; save(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.all) { const c = C[b.dataset.all]; S.done[c.id] = c.l.map((_, k) => k); saveCourse(c.id); update(); }
+  else if (b.dataset.cert) abrirCert(b.dataset.cert);
+  else if (b.id === "proxB") {
+    const nx = proxima(); if (!nx) return;
+    document.querySelector(`[data-d="${nx.c.id}"]`).open = true;
+    const li = document.querySelector(`[data-li="${nx.c.id}:${nx.k}"]`);
+    li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    li.firstElementChild.focus({ preventScroll: true });
+  }
+});
+
+/* backup */
+$("bkCopiar").onclick = () => {
+  const t = $("bk").value;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $("bkMsg").textContent = "Código copiado. Cole no outro aparelho e toque em Restaurar."; }, () => { $("bk").select(); $("bkMsg").textContent = "Selecione o código e copie."; });
+};
+$("bkRestaurar").onclick = () => {
+  try { const o = JSON.parse($("bk").value); if (!o || typeof o !== "object" || !o.done) throw 0; Object.assign(S, clean(o)); $("nome").value = S.nome; save(); update(); $("bkMsg").textContent = "Progresso restaurado."; }
+  catch (e) { $("bkMsg").textContent = "Esse código não parece um backup desta trilha."; }
+};
+let zerarArmado = false;
+$("zerar").onclick = () => {
+  if (!zerarArmado) { zerarArmado = true; $("zerar").textContent = "Toque de novo para zerar tudo"; $("bkMsg").textContent = "Isso apaga todas as marcações deste aparelho. Copie o código antes, se quiser guardar."; setTimeout(() => { zerarArmado = false; $("zerar").textContent = "Zerar progresso"; }, 5000); return; }
+  zerarArmado = false; S.done = {}; S.fim = {}; S.proj = {}; save(); update(); $("zerar").textContent = "Zerar progresso"; $("bkMsg").textContent = "Progresso zerado.";
+};
+
+/* ---------- certificado ---------- */
+const dataExt = s => { const [y, m, d] = (s || hoje()).split("-").map(Number); return d + " de " + MESES[m - 1] + " de " + y; };
+function quebra(ctx, txt, max) { const w = txt.split(" "), out = []; let line = ""; for (const x of w) { const t = line ? line + " " + x : x; if (ctx.measureText(t).width > max && line) { out.push(line); line = x; } else line = t; } if (line) out.push(line); return out; }
+let cur = null, curCv = null;
+async function desenhar(c) {
+  try { await Promise.all([document.fonts.load("600 40px 'Space Grotesk'"), document.fonts.load("400 20px Inter"), document.fonts.load("600 20px Inter")]); } catch (e) {}
+  const W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  const G = "'Space Grotesk', Inter, sans-serif", F = "Inter, system-ui, sans-serif", ink = "#0c0d11", soft = "#4d5566", cob = "#0c0d11", vd = "#4fd894";
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  // faixa cobalto com a linha da trilha
+  x.fillStyle = cob; x.fillRect(0, 0, W, 210);
+  x.fillStyle = "#fff"; x.font = "600 44px " + G; x.fillText("Certificado de conclusão", 90, 92);
+  x.font = "400 24px " + F; x.fillStyle = "#9aa1b2"; x.fillText("Estudo autodirigido · Trilha para ser especialista em IA", 90, 132);
+  const n = TRILHA.length, x0 = 90, x1 = W - 90, ly = 172, idx = c.et.n - 1;
+  x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 5; x.beginPath(); x.moveTo(x0, ly); x.lineTo(x1, ly); x.stroke();
+  const sx = i => x0 + (x1 - x0) * i / (n - 1);
+  x.strokeStyle = vd; x.beginPath(); x.moveTo(x0, ly); x.lineTo(sx(idx), ly); x.stroke();
+  for (let i = 0; i < n; i++) { x.beginPath(); x.arc(sx(i), ly, i === idx ? 13 : 8, 0, Math.PI * 2); x.fillStyle = i <= idx ? vd : cob; x.fill(); x.lineWidth = 3; x.strokeStyle = i <= idx ? vd : "rgba(255,255,255,.4)"; x.stroke(); }
+  x.lineWidth = 2; x.strokeStyle = "#d9dfef"; x.strokeRect(40, 250, W - 80, H - 290);
+  let y = 330; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("Este certificado registra que", 90, y);
+  y += 84; x.fillStyle = ink; const nm = ($("cNome").value || "Seu nome").trim();
+  let fs = 72; x.font = "600 " + fs + "px " + G; while (x.measureText(nm).width > W - 180 && fs > 40) { fs -= 4; x.font = "600 " + fs + "px " + G; } x.fillText(nm, 90, y);
+  y += 58; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("concluiu, por conta própria, o estudo de", 90, y);
+  y += 58; x.fillStyle = ink; x.font = "600 44px " + G; for (const l of quebra(x, c.full, W - 180).slice(0, 2)) { x.fillText(l, 90, y); y += 54; }
+  y += 2; x.fillStyle = soft; x.font = "400 24px " + F; x.fillText(c.ci || "Conteúdo baseado nas aulas públicas de " + c.i + ", disponíveis online.", 90, y);
+  y += 46;
+  const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
+  const hv = $("cHoras").value.trim().replace(".", ","); const bs = [];
+  if (hv) bs.push(["Carga horária aproximada", hv + " horas", 420]);
+  bs.push(["Concluído em", dataExt($("cData").value), 520]);
+  bs.push(["Etapa da trilha", c.et.n + " de " + n, hv ? 300 : 400]);
+  if (!hv) bs.push([c.l.length > 1 ? "Aulas e módulos" : "Aula", String(c.l.length), 420]);
+  let bx = 90; for (const [a, b, w] of bs) { box(a, b, bx, w); bx += w + 20; }
+  y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Conteúdos estudados", 90, y); y += 10;
+  const items = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, ""));
+  x.font = "400 22px " + F; const colW = (W - 200) / 2, maxRows = Math.floor((H - 120 - y) / 32), per = Math.min(Math.ceil(items.length / 2), maxRows);
+  items.slice(0, maxRows * 2).forEach((s, i) => { const col = i < per ? 0 : 1, row = i < per ? i : i - per; if (row >= maxRows) return; let t = "· " + s; while (x.measureText(t).width > colW - 20 && t.length > 4) t = t.slice(0, -2); if (t !== "· " + s) t = t.trimEnd() + "..."; x.fillStyle = "#2a3140"; x.fillText(t, 90 + col * (colW + 20), y + 32 + row * 32); });
+  x.fillStyle = soft; x.font = "400 18px " + F; x.fillText("Registro pessoal de estudo, sem vínculo com a instituição que publicou as aulas.", 90, H - 66);
+  return cv;
+}
+function legenda(c) {
+  const ks = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, "")).slice(0, 5);
+  const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#EngenhariaDeDados #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa", "Data Science Academy": "#PowerBI #BusinessIntelligence" }[c.i] || "";
+  return `Concluí o estudo de ${c.full}, ${c.cap ? "com base " + c.cap : "com as aulas públicas de " + c.i}.\n\nOs principais temas foram: ${ks.join(", ")}.\n\nÉ mais uma etapa da minha trilha de estudos em inteligência artificial, um curso por vez.\n\n#InteligenciaArtificial ${tags} #AprendizadoContinuo`;
+}
+async function atualizarCert() { curCv = await desenhar(cur); $("cImg").src = curCv.toDataURL("image/png"); }
+let ultimoFoco = null;
+async function abrirCert(id) {
+  cur = C[id]; ultimoFoco = document.activeElement;
+  $("cTit").textContent = "Certificado: " + cur.t; $("cNome").value = S.nome || AUTOR || ""; $("cData").value = S.fim[id] || hoje();
+  $("cHoras").value = cur.h ? String(cur.h).replace(".", ",") : "";
+  $("cTxt").value = legenda(cur); $("cMsg2").textContent = ""; $("cMsg").textContent = "No celular, você também pode tocar e segurar a imagem para salvar.";
+  $("ov").classList.add("show"); await atualizarCert(); $("cFechar").focus();
+}
+const fechar = () => { $("ov").classList.remove("show"); if (ultimoFoco) ultimoFoco.focus(); };
+let rt; for (const i of ["cNome", "cData", "cHoras"]) $(i).addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(atualizarCert, 250); });
+$("cFechar").onclick = fechar;
+$("ov").addEventListener("click", e => { if (e.target.id === "ov") fechar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("show")) fechar(); });
+let dl = null;
+Promise.resolve(window.claude?.use?.("downloads")).then(d => { dl = d || null; }, () => {});
+$("cBaixar").onclick = () => {
+  if (!curCv) return;
+  const nome = "certificado-" + cur.id + ".png";
+  curCv.toBlob(blob => {
+    if (dl) {
+      dl.save({ filename: nome, data: blob }).then(() => { $("cMsg").textContent = "Imagem salva."; }, e => { $("cMsg").textContent = e && e.code === "declined" ? "Download cancelado." : "Não deu para baixar aqui. Toque e segure a imagem para salvar."; });
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      $("cMsg").textContent = "Se o download não começar, toque e segure a imagem para salvar.";
+    }
+  }, "image/png");
+};
+$("cCopiar").onclick = () => { const t = $("cTxt").value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $("cMsg2").textContent = "Texto copiado."; }, () => { $("cTxt").select(); $("cMsg2").textContent = "Selecione o texto e copie."; }); };
+
+/* ---------- início ---------- */
+load();
+$("nome").value = S.nome;
+render();
+$("bk").value = JSON.stringify(S);
+if (!salvoOk) $("bkMsg").textContent = "Este navegador não deixa salvar o progresso.";
+TRILHA.forEach(t => t.c.forEach(c => { const g = got(c.id); if (g && g < c.l.length) document.querySelector(`[data-d="${c.id}"]`).open = true; }));
+}

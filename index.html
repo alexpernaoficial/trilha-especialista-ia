@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080b">
+<title>Trilha de IA</title>
+<meta name="claude:search" content="Um site de estudos que mostra uma trilha de dez etapas para se tornar especialista em inteligência artificial, desenhada como um mapa de linha de metrô com estações que se acendem conforme o progresso. A pessoa marca cada aula assistida, vê a porcentagem de cada curso, de cada etapa e da trilha toda e gera um certificado simbólico de estudo autodirigido ao terminar um curso. Parece uma área do aluno de plataforma de cursos, em tema escuro com detalhes em verde.">
+<meta name="description" content="Trilha de estudos em 10 etapas, com aulas gratuitas no YouTube, para se tornar especialista em IA, com progresso por aula e certificados simbólicos de estudo autodirigido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="band" id="topo">
+ <div class="in">
+  <nav aria-label="Principal">
+   <a class="marca" href="#topo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22 C6 12 22 16 22 6" stroke="#4fd894" stroke-width="2.5" fill="none"/><circle cx="6" cy="22" r="4" fill="#4fd894"/><circle cx="22" cy="6" r="4" fill="#fff"/></svg>Trilha de IA</a>
+   <ul><li><a href="#antes">Antes de começar</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#certificados">Certificados</a></li><li><a href="#sobre">Sobre o projeto</a></li></ul>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Do zero a especialista em inteligência artificial</h1>
+    <p class="lead">10 etapas, 18 cursos e 10 projetos práticos, de janeiro de 2027 a dezembro de 2028. Aulas de universidades e canais de referência, marcadas uma a uma.</p>
+    <p class="autor" id="autor" hidden></p>
+   </div>
+   <div class="stats" aria-live="polite">
+    <div class="big"><b id="sTot">0%</b><span>da trilha concluída</span></div>
+    <div><b id="sAulas">0</b><span id="sAulasT">aulas assistidas</span></div>
+    <div><b id="sCursos">0</b><span>cursos concluídos</span></div>
+    <div><b id="sProj">0</b><span>projetos entregues</span></div>
+   </div>
+  </div>
+  <svg id="mapa" role="img" aria-label="Mapa da trilha com as 10 etapas"></svg>
+ </div>
+</header>
+
+<section class="prox" aria-label="Próxima aula">
+ <div class="in">
+  <div><small>Próxima aula</small><strong id="proxT">Carregando...</strong></div>
+  <button class="btn claro" id="proxB" type="button" hidden>Ir para a aula</button>
+ </div>
+</section>
+
+<section class="band antes" id="antes" aria-labelledby="antesT">
+ <div class="in">
+  <h2 id="antesT">Antes de começar</h2>
+  <ul>
+   <li><b>Ritmo:</b> 2h a 3h por dia nos dias de semana e o projeto da etapa no fim de semana. Nesse ritmo, a trilha leva cerca de 2 anos.</li>
+   <li><b>O que você precisa saber:</b> nada para começar. Cada etapa diz o que estudar antes dela.</li>
+   <li><b>Legenda em português:</b> na engrenagem do vídeo, toque em Legendas, depois em Traduzir automaticamente e escolha Português.</li>
+   <li><b>Dublagem:</b> quando o vídeo tiver, toque em Faixa de áudio na engrenagem e escolha Português.</li>
+   <li><b>Projetos:</b> um repositório público no GitHub por projeto, com dados públicos ou inventados.</li>
+   <li><b>Certificados:</b> são simbólicos. Registram estudo por conta própria e não são emitidos pelas instituições que publicaram as aulas.</li>
+  </ul>
+ </div>
+</section>
+
+<main class="band" id="etapas">
+ <div class="in lista-etapas" id="lista"></div>
+</main>
+
+<section class="band" id="certificados">
+ <div class="in">
+  <h2>Certificados</h2>
+  <p class="intro">Cada curso libera um certificado simbólico quando chega a 100%. <span id="certN"></span></p>
+  <div class="certs" id="certs"></div>
+ </div>
+</section>
+
+<section class="band sobre" id="sobre">
+ <div class="in">
+  <div>
+   <h2>Sobre o projeto</h2>
+   <p>Uma trilha de estudo autodirigido para chegar a especialista em IA, começando pela base de computação e matemática e terminando em agentes de IA em produção. Cada etapa tem um projeto prático para colocar o que foi estudado em uso.</p>
+   <p>As aulas são públicas e gratuitas, de universidades e canais conhecidos, quase todas no YouTube.</p>
+   <h3>Certificados</h3>
+   <p>Ao terminar um curso, o site gera um certificado simbólico em imagem, com nome, data, carga horária aproximada e temas estudados. Ele registra estudo por conta própria e não é emitido nem reconhecido pelas instituições que publicaram as aulas.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Seu nome no certificado</h3>
+   <label class="campo" for="nome">Nome completo<input id="nome" autocomplete="name" placeholder="Como quer que apareça"></label>
+   <h3>Onde o progresso fica salvo</h3>
+   <p>Neste navegador, neste aparelho. Para levar para outro aparelho, copie o código de backup e cole no outro.</p>
+   <details>
+    <summary>Backup do progresso</summary>
+    <textarea id="bk" spellcheck="false" aria-label="Código de backup"></textarea>
+    <div class="acoes">
+     <button class="btn" id="bkCopiar" type="button">Copiar código</button>
+     <button class="btn linha" id="bkRestaurar" type="button">Restaurar do código colado</button>
+     <button class="btn linha" id="zerar" type="button">Zerar progresso</button>
+    </div>
+    <p class="msg" id="bkMsg"></p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <p>Feito com HTML, CSS e JavaScript puro, sem servidor. Os links levam às aulas nos sites originais.</p>
+  <p>Os certificados são registros pessoais de estudo autodirigido, sem vínculo com as instituições que publicaram as aulas.</p>
+ </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cTit">
+ <div class="dlg">
+  <h2 id="cTit">Certificado</h2>
+  <div class="campos">
+   <label>Nome<input id="cNome"></label>
+   <label>Data de conclusão<input id="cData" type="date"></label>
+   <label>Carga horária (horas)<input id="cHoras" inputmode="decimal" placeholder="ex.: 40"></label>
+  </div>
+  <img id="cImg" alt="Prévia do certificado">
+  <div class="acoes">
+   <button class="btn" id="cBaixar" type="button">Baixar imagem</button>
+   <button class="btn linha" id="cFechar" type="button">Fechar</button>
+  </div>
+  <p class="msg" id="cMsg">No celular, você também pode tocar e segurar a imagem para salvar.</p>
+  <h2 style="font-size:18px;margin-top:18px">Texto para o LinkedIn</h2>
+  <textarea id="cTxt" readonly></textarea>
+  <div class="acoes"><button class="btn linha" id="cCopiar" type="button">Copiar texto</button></div>
+  <p class="msg" id="cMsg2"></p>
+ </div>
+</div>
+
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
