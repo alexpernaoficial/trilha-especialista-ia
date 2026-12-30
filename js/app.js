@@ -233,11 +233,10 @@ async function desenhar(c) {
   else { y += 4; x.fillStyle = ink; x.font = "600 28px " + F; x.fillText("Escola: " + escola(c), 90, y); y += 36; x.fillStyle = soft; x.font = "400 22px " + F; x.fillText("Aulas gratuitas publicadas no YouTube. Certificado de progresso pessoal, não emitido pela escola.", 90, y); }
   y += 46;
   const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
-  const hv = $("cHoras").value.trim().replace(".", ","); const bs = [];
+  const hv = c.h ? String(c.h).replace(".", ",") : ""; const bs = [];
   if (hv) bs.push(["Carga horária aproximada", hv + " horas", 420]);
-  bs.push(["Concluído em", dataExt($("cData").value), 520]);
-  bs.push(["Etapa da trilha", c.et.n + " de " + n, hv ? 300 : 400]);
-  if (!hv) bs.push([c.l.length > 1 ? "Aulas e módulos" : "Aula", String(c.l.length), 420]);
+  bs.push(["Concluído em", dataExt(S.fim[c.id]), 520]);
+  bs.push([c.l.length > 1 ? "Aulas" : "Aula", String(c.l.length), 420]);
   let bx = 90; for (const [a, b, w] of bs) { box(a, b, bx, w); bx += w + 20; }
   y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Conteúdos estudados", 90, y); y += 10;
   const items = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, ""));
@@ -255,13 +254,12 @@ async function atualizarCert() { curCv = await desenhar(cur); $("cImg").src = cu
 let ultimoFoco = null;
 async function abrirCert(id) {
   cur = C[id]; ultimoFoco = document.activeElement;
-  $("cTit").textContent = "Certificado: " + cur.t; $("cNome").value = S.nome || AUTOR || ""; $("cData").value = S.fim[id] || hoje();
-  $("cHoras").value = cur.h ? String(cur.h).replace(".", ",") : "";
+  $("cTit").textContent = "Certificado: " + cur.t; $("cNome").value = S.nome || AUTOR || "";
   $("cTxt").value = legenda(cur); $("cMsg2").textContent = ""; $("cMsg").textContent = "No celular, você também pode tocar e segurar a imagem para salvar.";
   $("ov").classList.add("show"); await atualizarCert(); $("cFechar").focus();
 }
 const fechar = () => { $("ov").classList.remove("show"); if (ultimoFoco) ultimoFoco.focus(); };
-let rt; for (const i of ["cNome", "cData", "cHoras"]) $(i).addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(atualizarCert, 250); });
+let rt; for (const i of ["cNome"]) $(i).addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(atualizarCert, 250); });
 $("cFechar").onclick = fechar;
 $("ov").addEventListener("click", e => { if (e.target.id === "ov") fechar(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("ov").classList.contains("show")) fechar(); });
