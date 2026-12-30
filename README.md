@@ -10,7 +10,8 @@ A trilha começa pela base de computação e matemática, passa por machine lear
 - Deixa marcar cada aula assistida e cada projeto entregue.
 - Calcula a porcentagem de cada curso, de cada etapa e da trilha toda.
 - Mostra qual é a próxima aula.
-- Ao terminar um curso, gera um certificado simbólico em imagem (nome, data, carga horária aproximada e temas estudados) e um texto pronto para o LinkedIn.
+- Ao terminar um curso, gera um certificado simbólico em imagem (nome, escola, data, carga horária aproximada e temas estudados) e um texto pronto para o LinkedIn.
+- Ao terminar todos os cursos, gera um certificado final da trilha, com a carga horária total e a lista de cursos e escolas.
 - Guarda o progresso no navegador de quem abre o site, sem conta e sem servidor.
 - Tem um código de backup para levar o progresso de um aparelho para outro.
 

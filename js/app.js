@@ -102,6 +102,10 @@ function update() {
   $("sAulas").textContent = L; $("sAulasT").textContent = "de " + LT + " aulas assistidas";
   $("sCursos").textContent = CC + " de " + TRILHA.reduce((s, t) => s + t.c.length, 0);
   $("sProj").textContent = PP + " de " + TRILHA.length;
+  const nT = todos().length, fz = fimTrilha(), fe = $("certFinal");
+  fe.classList.toggle("livre", !!fz);
+  const fst = fz ? "y" + fz : "n" + CC;
+  if (fe.dataset.st !== fst) { fe.dataset.st = fst; fe.innerHTML = `<h3>Certificado final da trilha</h3><p>${fz ? "Trilha completa em " + dataExt(fz) + ". Gere a imagem com todos os cursos e a carga horária total." : "Libera quando os " + nT + " cursos chegarem a 100%. Você concluiu " + CC + " de " + nT + "."}</p>${fz ? `<button class="btn" type="button" data-cert="${FINAL.id}">Gerar certificado final</button>` : ""}`; }
   $("certN").textContent = CC === 0 ? "Nenhum certificado liberado ainda. Cada curso concluído libera o seu." : CC === 1 ? "1 certificado liberado." : CC + " certificados liberados.";
   const nx = proxima();
   if (nx) { $("proxT").textContent = nx.c.t + ": " + nx.c.l[nx.k]; $("proxB").hidden = false; }
@@ -216,17 +220,14 @@ async function desenhar(c) {
   x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
   // faixa cobalto com a linha da trilha
   x.fillStyle = cob; x.fillRect(0, 0, W, 210);
-  x.fillStyle = "#fff"; x.font = "600 44px " + G; x.fillText("Certificado de conclusão", 90, 92);
+  x.fillStyle = "#fff"; x.font = "600 44px " + G; x.fillText(c.final ? "Certificado final da trilha" : "Certificado de conclusão", 90, 92);
   x.font = "400 24px " + F; x.fillStyle = "#9aa1b2"; x.fillText("Estudo autodirigido · Trilha para ser especialista em IA", 90, 132);
-  const n = TRILHA.length, x0 = 90, x1 = W - 90, ly = 172, idx = c.et.n - 1;
-  x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 5; x.beginPath(); x.moveTo(x0, ly); x.lineTo(x1, ly); x.stroke();
-  const sx = i => x0 + (x1 - x0) * i / (n - 1);
-  x.strokeStyle = vd; x.beginPath(); x.moveTo(x0, ly); x.lineTo(sx(idx), ly); x.stroke();
-  for (let i = 0; i < n; i++) { x.beginPath(); x.arc(sx(i), ly, i === idx ? 13 : 8, 0, Math.PI * 2); x.fillStyle = i <= idx ? vd : cob; x.fill(); x.lineWidth = 3; x.strokeStyle = i <= idx ? vd : "rgba(255,255,255,.4)"; x.stroke(); }
+  x.fillStyle = vd; x.fillRect(0, 202, W, 8);
   x.lineWidth = 2; x.strokeStyle = "#d9dfef"; x.strokeRect(40, 250, W - 80, H - 290);
   let y = 330; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("Este certificado registra que", 90, y);
   y += 84; x.fillStyle = ink; const nm = ($("cNome").value || "Seu nome").trim();
   let fs = 72; x.font = "600 " + fs + "px " + G; while (x.measureText(nm).width > W - 180 && fs > 40) { fs -= 4; x.font = "600 " + fs + "px " + G; } x.fillText(nm, 90, y);
+  if (c.final) return corpoFinal(x, y, W, H, F, G, ink, soft, cv);
   y += 58; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("concluiu, por conta própria, o estudo de", 90, y);
   y += 58; x.fillStyle = ink; x.font = "600 44px " + G; for (const l of quebra(x, c.full, W - 180).slice(0, 2)) { x.fillText(l, 90, y); y += 54; }
   if (c.ci) { y += 2; x.fillStyle = soft; x.font = "400 24px " + F; x.fillText(c.ci, 90, y); }
@@ -236,7 +237,6 @@ async function desenhar(c) {
   const hv = c.h ? String(c.h).replace(".", ",") : ""; const bs = [];
   if (hv) bs.push(["Carga horária aproximada", hv + " horas", 420]);
   bs.push(["Concluído em", dataExt(S.fim[c.id]), 520]);
-  bs.push([c.l.length > 1 ? "Aulas" : "Aula", String(c.l.length), 420]);
   let bx = 90; for (const [a, b, w] of bs) { box(a, b, bx, w); bx += w + 20; }
   y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Conteúdos estudados", 90, y); y += 10;
   const items = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, ""));
@@ -245,7 +245,28 @@ async function desenhar(c) {
   x.fillStyle = soft; x.font = "400 18px " + F; x.fillText(c.ci ? "Registro pessoal de estudo, sem vínculo com a instituição que publicou as aulas." : "Gerado pelo site Trilha de IA como registro pessoal. Não é emitido nem reconhecido por " + escola(c) + ".", 90, H - 66);
   return cv;
 }
+
+const todos = () => TRILHA.flatMap(t => t.c);
+const fimTrilha = () => { const cs = todos(); if (!cs.every(c => cPct(c) === 100)) return ""; return cs.map(c => S.fim[c.id] || "").sort().pop() || hoje(); };
+const FINAL = { id: "trilha-completa", final: true, t: "Trilha completa", full: "Trilha para ser especialista em IA" };
+function corpoFinal(x, y, W, H, F, G, ink, soft, cv) {
+  const cs = todos(), horas = cs.reduce((s, c) => s + (c.h || 0), 0);
+  y += 58; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("concluiu, por conta própria, todos os cursos da", 90, y);
+  y += 58; x.fillStyle = ink; x.font = "600 44px " + G; x.fillText(FINAL.full, 90, y);
+  y += 44; x.fillStyle = soft; x.font = "400 22px " + F; x.fillText("Cursos de Harvard, MIT, Stanford, UC Berkeley e outras fontes. Certificado de progresso pessoal, não emitido pelas escolas.", 90, y);
+  y += 36;
+  const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
+  let bx = 90; for (const [a, b, w] of [["Carga horária aproximada", String(Math.round(horas)) + " horas", 420], ["Concluída em", dataExt(fimTrilha()), 520]]) { box(a, b, bx, w); bx += w + 20; }
+  y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Cursos concluídos", 90, y); y += 10;
+  const items = cs.map(c => c.ci ? c.t : c.t + " · " + c.i);
+  const colW = (W - 200) / 2, per = Math.ceil(items.length / 2), rowH = Math.min(30, Math.floor((H - 110 - y) / per)), fz = Math.min(20, rowH - 6);
+  x.font = "400 " + fz + "px " + F;
+  items.forEach((s, i) => { const col = i < per ? 0 : 1, row = i < per ? i : i - per; let t = "· " + s; while (x.measureText(t).width > colW - 20 && t.length > 4) t = t.slice(0, -2); if (t !== "· " + s) t = t.trimEnd() + "..."; x.fillStyle = "#2a3140"; x.fillText(t, 90 + col * (colW + 20), y + rowH + row * rowH); });
+  x.fillStyle = soft; x.font = "400 18px " + F; x.fillText("Gerado pelo site Trilha de IA como registro pessoal. Não é emitido nem reconhecido pelas escolas que publicaram as aulas.", 90, H - 66);
+  return cv;
+}
 function legenda(c) {
+  if (c.final) { const cs = todos(); return `Concluí todos os ${cs.length} cursos da minha Trilha para ser especialista em IA, com cerca de ${Math.round(cs.reduce((s, c) => s + (c.h || 0), 0))} horas de aulas de Harvard, MIT, Stanford, UC Berkeley e outras fontes.\n\nForam ${TRILHA.length} etapas, da computação e matemática até machine learning, deep learning, LLMs e agentes, cada uma com um projeto prático.\n\n#InteligenciaArtificial #MachineLearning #AprendizadoContinuo`; }
   const ks = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, "")).slice(0, 5);
   const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#EngenhariaDeDados #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa" }[c.i] || "";
   return `Concluí o estudo de ${c.full}, ${c.cap ? "com base " + c.cap : "com as aulas públicas de " + c.i}.\n\nOs principais temas foram: ${ks.join(", ")}.\n\nÉ mais uma etapa da minha trilha de estudos em inteligência artificial, um curso por vez.\n\n#InteligenciaArtificial ${tags} #AprendizadoContinuo`;
@@ -253,7 +274,7 @@ function legenda(c) {
 async function atualizarCert() { curCv = await desenhar(cur); $("cImg").src = curCv.toDataURL("image/png"); }
 let ultimoFoco = null;
 async function abrirCert(id) {
-  cur = C[id]; ultimoFoco = document.activeElement;
+  cur = id === FINAL.id ? FINAL : C[id]; ultimoFoco = document.activeElement;
   $("cTit").textContent = "Certificado: " + cur.t; $("cNome").value = S.nome || AUTOR || "";
   $("cTxt").value = legenda(cur); $("cMsg2").textContent = ""; $("cMsg").textContent = "No celular, você também pode tocar e segurar a imagem para salvar.";
   $("ov").classList.add("show"); await atualizarCert(); $("cFechar").focus();
