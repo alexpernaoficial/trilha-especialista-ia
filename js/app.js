@@ -46,8 +46,9 @@ function render() {
     ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
    </aside>
    <div class="cursos">
-    ${t.c.map(c => `
+    ${t.c.map((c, ci) => `
     <article class="curso" id="curso-${c.id}">
+     <p class="cn">Curso ${ci + 1} de ${t.c.length}</p>
      <div class="ch"><h3>${esc(c.t)}</h3><span class="num" data-cp="${c.id}">0%</span></div>
      <p class="meta">${esc(c.i)} · ${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}${c.h ? ` · cerca de ${String(c.h).replace(".", ",")}h` : ""}${c.u ? ` · <a href="${esc(c.u)}" target="_blank" rel="noopener">${c.u.includes("youtu") ? "Abrir no YouTube" : "Abrir o curso"}</a>` : ""}</p>
      <div class="bar" data-cb="${c.id}"><em style="width:0"></em></div>
