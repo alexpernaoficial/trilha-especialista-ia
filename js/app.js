@@ -206,6 +206,8 @@ $("zerar").onclick = () => {
 /* ---------- certificado ---------- */
 const dataExt = s => { const [y, m, d] = (s || hoje()).split("-").map(Number); return d + " de " + MESES[m - 1] + " de " + y; };
 function quebra(ctx, txt, max) { const w = txt.split(" "), out = []; let line = ""; for (const x of w) { const t = line ? line + " " + x : x; if (ctx.measureText(t).width > max && line) { out.push(line); line = x; } else line = t; } if (line) out.push(line); return out; }
+const ESCOLAS = {"Harvard (CS50)": "Harvard University (CS50)", "MIT": "MIT, Massachusetts Institute of Technology", "Stanford Online": "Stanford University (Stanford Online)", "Berkeley RDI": "UC Berkeley (Berkeley RDI)", "3Blue1Brown": "3Blue1Brown, canal de Grant Sanderson", "Andrej Karpathy": "Andrej Karpathy, canal no YouTube", "DataTalksClub": "DataTalksClub", "Hamel Husain": "Hamel Husain", "Data Science Academy": "Data Science Academy (DSA)"};
+const escola = c => ESCOLAS[c.i] || c.i;
 let cur = null, curCv = null;
 async function desenhar(c) {
   try { await Promise.all([document.fonts.load("600 40px 'Space Grotesk'"), document.fonts.load("400 20px Inter"), document.fonts.load("600 20px Inter")]); } catch (e) {}
@@ -227,7 +229,8 @@ async function desenhar(c) {
   let fs = 72; x.font = "600 " + fs + "px " + G; while (x.measureText(nm).width > W - 180 && fs > 40) { fs -= 4; x.font = "600 " + fs + "px " + G; } x.fillText(nm, 90, y);
   y += 58; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("concluiu, por conta própria, o estudo de", 90, y);
   y += 58; x.fillStyle = ink; x.font = "600 44px " + G; for (const l of quebra(x, c.full, W - 180).slice(0, 2)) { x.fillText(l, 90, y); y += 54; }
-  y += 2; x.fillStyle = soft; x.font = "400 24px " + F; x.fillText(c.ci || "Conteúdo baseado nas aulas públicas de " + c.i + ", disponíveis online.", 90, y);
+  if (c.ci) { y += 2; x.fillStyle = soft; x.font = "400 24px " + F; x.fillText(c.ci, 90, y); }
+  else { y += 4; x.fillStyle = ink; x.font = "600 28px " + F; x.fillText("Escola: " + escola(c), 90, y); y += 36; x.fillStyle = soft; x.font = "400 22px " + F; x.fillText("Aulas gratuitas publicadas no YouTube. Certificado de progresso pessoal, não emitido pela escola.", 90, y); }
   y += 46;
   const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
   const hv = $("cHoras").value.trim().replace(".", ","); const bs = [];
@@ -240,7 +243,7 @@ async function desenhar(c) {
   const items = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, ""));
   x.font = "400 22px " + F; const colW = (W - 200) / 2, maxRows = Math.floor((H - 120 - y) / 32), per = Math.min(Math.ceil(items.length / 2), maxRows);
   items.slice(0, maxRows * 2).forEach((s, i) => { const col = i < per ? 0 : 1, row = i < per ? i : i - per; if (row >= maxRows) return; let t = "· " + s; while (x.measureText(t).width > colW - 20 && t.length > 4) t = t.slice(0, -2); if (t !== "· " + s) t = t.trimEnd() + "..."; x.fillStyle = "#2a3140"; x.fillText(t, 90 + col * (colW + 20), y + 32 + row * 32); });
-  x.fillStyle = soft; x.font = "400 18px " + F; x.fillText("Registro pessoal de estudo, sem vínculo com a instituição que publicou as aulas.", 90, H - 66);
+  x.fillStyle = soft; x.font = "400 18px " + F; x.fillText(c.ci ? "Registro pessoal de estudo, sem vínculo com a instituição que publicou as aulas." : "Gerado pelo site Trilha de IA como registro pessoal. Não é emitido nem reconhecido por " + escola(c) + ".", 90, H - 66);
   return cv;
 }
 function legenda(c) {
