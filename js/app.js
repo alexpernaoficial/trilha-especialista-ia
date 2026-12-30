@@ -244,7 +244,7 @@ async function desenhar(c) {
 }
 function legenda(c) {
   const ks = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, "")).slice(0, 5);
-  const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#EngenhariaDeDados #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa", "Data Science Academy": "#PowerBI #BusinessIntelligence" }[c.i] || "";
+  const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#EngenhariaDeDados #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa" }[c.i] || "";
   return `Concluí o estudo de ${c.full}, ${c.cap ? "com base " + c.cap : "com as aulas públicas de " + c.i}.\n\nOs principais temas foram: ${ks.join(", ")}.\n\nÉ mais uma etapa da minha trilha de estudos em inteligência artificial, um curso por vez.\n\n#InteligenciaArtificial ${tags} #AprendizadoContinuo`;
 }
 async function atualizarCert() { curCv = await desenhar(cur); $("cImg").src = curCv.toDataURL("image/png"); }

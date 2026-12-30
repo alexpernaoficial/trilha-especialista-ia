@@ -56,4 +56,4 @@ HTML, CSS e JavaScript puro, sem framework e sem etapa de build. As fontes Space
 
 ## Fontes das aulas
 
-As aulas são de quem as publicou: Harvard (CS50), MIT, Stanford Online, 3Blue1Brown, Andrej Karpathy, DataTalksClub, Hamel Husain, Berkeley RDI e Data Science Academy. O site só organiza os links e o progresso.
+As aulas são de quem as publicou: Harvard (CS50), MIT, Stanford Online, 3Blue1Brown, Andrej Karpathy, DataTalksClub, Hamel Husain e Berkeley RDI. O site só organiza os links e o progresso.
