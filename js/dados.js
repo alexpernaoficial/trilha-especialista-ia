@@ -691,56 +691,11 @@ const TRILHA = [
  },
  {
   "n": 10,
-  "id": "final",
-  "s": "Agentes",
-  "t": "Agentes de IA e projeto final",
-  "q": "julho a setembro de 2029",
-  "ini": "2029-07",
-  "g": "Construir agentes que usam ferramentas e funcionam em produção, com os riscos sob controle.",
-  "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente que usa o assistente da LGPD e uma ferramenta, no ar com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês.",
-  "pre": "Tudo o que veio antes, principalmente as etapas 6, 7 e 9.",
-  "gh": "",
-  "c": [
-   {
-    "id": "agentic",
-    "t": "Agentic AI MOOC (2025)",
-    "full": "Agentic AI: agentes de IA, do protótipo à produção",
-    "i": "Berkeley RDI",
-    "h": 20,
-    "u": "https://www.youtube.com/playlist?list=PLS01nW3RtgoqGkm4UeqNeZLccW-OGc1fJ",
-    "l": [
-     "Introdução",
-     "Visão geral de agentes com LLM",
-     "Evolução do design de sistemas na visão do engenheiro de IA",
-     "Pós-treino de agentes verificáveis",
-     "Avaliação de agentes",
-     "Desafios e lições do treino de modelos agênticos",
-     "IA multiagente",
-     "Ruído previsível em LLMs",
-     "Agentes para automatizar descobertas científicas",
-     "Lições práticas de agentes em produção",
-     "Sistemas multiagentes na era dos LLMs",
-     "Agentes autônomos: corpo, interação e aprendizado",
-     "Segurança e proteção de IA agêntica"
-    ],
-    "k": [
-     "Raciocínio e planejamento",
-     "Avaliação de agentes",
-     "Sistemas multiagentes",
-     "Agentes em produção",
-     "Riscos e segurança"
-    ],
-    "x": "A lista segue o programa do curso. Se alguma aula não estiver na playlist, marque mesmo assim para fechar o curso."
-   }
-  ]
- },
- {
-  "n": 11,
   "id": "scratch",
   "s": "LLM do zero",
   "t": "Construir um LLM do zero",
-  "q": "outubro a dezembro de 2029",
-  "ini": "2029-10",
+  "q": "julho a setembro de 2029",
+  "ini": "2029-07",
   "g": "Dominar cada parte da criação de um LLM: dados, arquitetura, treino em GPU, escala e alinhamento.",
   "p": "Um modelo de linguagem pequeno treinado do zero com texto em português de domínio público, com um relatório que compara o resultado com o mini GPT da etapa 5.",
   "pre": "Tudo o que veio antes, principalmente o PyTorch e o GPT da etapa 5.",
@@ -784,6 +739,51 @@ const TRILHA = [
      "Pós-treino e alinhamento"
     ],
     "x": "O curso mais difícil da trilha. Os trabalhos de Stanford pedem muito código e GPU alugada por hora, então comece assistindo e teste em escala pequena."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "id": "final",
+  "s": "Agentes",
+  "t": "Agentes de IA e projeto final",
+  "q": "outubro a dezembro de 2029",
+  "ini": "2029-10",
+  "g": "Construir agentes que usam ferramentas e funcionam em produção, com os riscos sob controle.",
+  "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente que usa o assistente da LGPD e uma ferramenta, no ar com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês.",
+  "pre": "Tudo o que veio antes, principalmente as etapas 6, 7 e 9.",
+  "gh": "",
+  "c": [
+   {
+    "id": "agentic",
+    "t": "Agentic AI MOOC (2025)",
+    "full": "Agentic AI: agentes de IA, do protótipo à produção",
+    "i": "Berkeley RDI",
+    "h": 20,
+    "u": "https://www.youtube.com/playlist?list=PLS01nW3RtgoqGkm4UeqNeZLccW-OGc1fJ",
+    "l": [
+     "Introdução",
+     "Visão geral de agentes com LLM",
+     "Evolução do design de sistemas na visão do engenheiro de IA",
+     "Pós-treino de agentes verificáveis",
+     "Avaliação de agentes",
+     "Desafios e lições do treino de modelos agênticos",
+     "IA multiagente",
+     "Ruído previsível em LLMs",
+     "Agentes para automatizar descobertas científicas",
+     "Lições práticas de agentes em produção",
+     "Sistemas multiagentes na era dos LLMs",
+     "Agentes autônomos: corpo, interação e aprendizado",
+     "Segurança e proteção de IA agêntica"
+    ],
+    "k": [
+     "Raciocínio e planejamento",
+     "Avaliação de agentes",
+     "Sistemas multiagentes",
+     "Agentes em produção",
+     "Riscos e segurança"
+    ],
+    "x": "A lista segue o programa do curso. Se alguma aula não estiver na playlist, marque mesmo assim para fechar o curso."
    }
   ]
  }
