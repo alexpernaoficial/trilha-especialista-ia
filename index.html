@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080b">
-<title>Trilha de IA</title>
-<meta name="claude:search" content="Um site de estudos que mostra uma trilha de dez etapas para se tornar especialista em inteligência artificial, desenhada como um mapa de linha de metrô com estações que se acendem conforme o progresso. A pessoa marca cada aula assistida, vê a porcentagem de cada curso, de cada etapa e da trilha toda e gera um certificado simbólico de estudo autodirigido ao terminar um curso. Parece uma área do aluno de plataforma de cursos, em tema escuro com detalhes em verde.">
-<meta name="description" content="Trilha de estudos em 10 etapas, com aulas gratuitas no YouTube, para se tornar especialista em IA, com progresso por aula e certificados simbólicos de estudo autodirigido.">
+<title>Trilha de IA, do zero a especialista</title>
+<meta name="claude:search" content="Um site de estudos com uma trilha de onze etapas em inteligência artificial, desenhada como um mapa de linha de metrô com estações que se acendem conforme o progresso. A pessoa marca as aulas assistidas, vê a porcentagem de cada curso e etapa e gera certificados simbólicos de estudo autodirigido. Parece uma área do aluno, em tema escuro com detalhes em verde.">
+<meta name="description" content="Trilha de estudos de IA em 11 etapas, com aulas gratuitas, projetos e certificados simbólicos de estudo autodirigido.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
  <div class="in">
   <nav aria-label="Principal">
    <a class="marca" href="#topo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22 C6 12 22 16 22 6" stroke="#4fd894" stroke-width="2.5" fill="none"/><circle cx="6" cy="22" r="4" fill="#4fd894"/><circle cx="22" cy="6" r="4" fill="#fff"/></svg>Trilha de IA</a>
-   <ul><li><a href="#antes">Antes de começar</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#certificados">Certificados</a></li><li><a href="#sobre">Sobre o projeto</a></li></ul>
+   <ul><li><a href="#trilha">O que é</a></li><li><a href="#antes">Antes de começar</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#certificados">Certificados</a></li><li><a href="#sobre">Progresso</a></li></ul>
   </nav>
   <div class="hero">
    <div>
     <h1>Do zero a especialista em inteligência artificial</h1>
-    <p class="lead">10 etapas, 19 cursos e 10 projetos práticos, de janeiro de 2027 a dezembro de 2028. Aulas de universidades e canais de referência, marcadas uma a uma.</p>
+    <p class="lead">11 etapas, 23 cursos e 11 projetos práticos, de janeiro de 2027 a dezembro de 2029. Aulas de universidades e canais de referência, marcadas uma a uma.</p>
     <p class="autor" id="autor" hidden></p>
    </div>
    <div class="stats" aria-live="polite">
@@ -33,7 +33,7 @@
     <div><b id="sProj">0</b><span>projetos entregues</span></div>
    </div>
   </div>
-  <svg id="mapa" role="img" aria-label="Mapa da trilha com as 10 etapas"></svg>
+  <svg id="mapa" role="img" aria-label="Mapa da trilha com as 11 etapas"></svg>
  </div>
 </header>
 
@@ -44,11 +44,34 @@
  </div>
 </section>
 
+<section class="band trilha" id="trilha" aria-labelledby="trilhaT">
+ <div class="in">
+  <h2 id="trilhaT">O que é esta trilha</h2>
+  <p class="intro">Um plano de estudos gratuito, de 3 anos, para sair do zero e chegar a construir sistemas de inteligência artificial. Ele junta cursos de Harvard, MIT, Stanford e Berkeley com cursos práticos, numa ordem em que cada assunto prepara o próximo.</p>
+  <div class="quem">
+   <div><h3>Objetivo</h3><p>Formar uma base completa em IA: entender como os modelos funcionam por dentro e saber colocar um projeto no ar.</p></div>
+   <div><h3>Para quem é</h3><p>Para quem está começando ou estuda tecnologia e quer um caminho pronto, em vez de cursos soltos. Não precisa saber programar.</p></div>
+   <div><h3>Como funciona</h3><p>Primeiro a teoria de cada assunto, depois a prática. Toda etapa termina com um projeto seu, para mostrar no GitHub.</p></div>
+  </div>
+  <h3 class="fasesT">O caminho em 4 fases</h3>
+  <ol class="fases">
+   <li><span>Etapas 1 e 2 · 2027</span><b>Base</b><p>Programar em Python, consultar bancos de dados e aprender a matemática que a IA usa.</p><a href="#etapa-1">Ver a fase</a></li>
+   <li><span>Etapas 3 e 4 · 2027 e 2028</span><b>Machine learning</b><p>Entender como uma máquina aprende com dados e treinar os primeiros modelos.</p><a href="#etapa-3">Ver a fase</a></li>
+   <li><span>Etapas 5 a 7 · 2028</span><b>Redes neurais e LLMs</b><p>Entender a tecnologia por trás do ChatGPT e criar um assistente que responde com base em documentos.</p><a href="#etapa-5">Ver a fase</a></li>
+   <li><span>Etapas 8 a 11 · 2029</span><b>Produção e especialização</b><p>Cuidar dos dados, manter modelos funcionando, criar agentes e construir um LLM do zero.</p><a href="#etapa-8">Ver a fase</a></li>
+  </ol>
+  <p class="aviso">Esta é uma trilha independente de estudo. Não é um curso oficial das universidades citadas e não garante emprego. As datas são uma sugestão: comece quando quiser e siga no seu ritmo.</p>
+ </div>
+</section>
+
 <section class="band antes" id="antes" aria-labelledby="antesT">
  <div class="in">
   <h2 id="antesT">Antes de começar</h2>
   <ul>
-   <li><b>Ritmo:</b> 2h a 3h por dia nos dias de semana e o projeto da etapa no fim de semana. Nesse ritmo, a trilha leva cerca de 2 anos.</li>
+   <li><b>Ritmo:</b> 2h a 3h por dia, 5 dias por semana: 3 dias para as aulas e 2 dias para o projeto da etapa. Nesse ritmo, a trilha leva cerca de 3 anos, com folga para revisar e para os projetos.</li>
+   <li><b>Regra para avançar:</b> só passe de etapa com o projeto publicado no GitHub.</li>
+   <li><b>Em paralelo:</b> 30 minutos de inglês por dia e, a partir da etapa 4, o básico de uma nuvem, como a AWS.</li>
+   <li><b>Use o que aprender:</b> crie projetos em casa e no trabalho desde o começo. No trabalho, sempre com autorização e sem dados pessoais.</li>
    <li><b>O que você precisa saber:</b> nada para começar. Cada etapa diz o que estudar antes dela.</li>
    <li><b>Legenda em português:</b> na engrenagem do vídeo, toque em Legendas, depois em Traduzir automaticamente e escolha Português.</li>
    <li><b>Dublagem:</b> quando o vídeo tiver, toque em Faixa de áudio na engrenagem e escolha Português.</li>
@@ -74,10 +97,7 @@
 <section class="band sobre" id="sobre">
  <div class="in">
   <div>
-   <h2>Sobre o projeto</h2>
-   <p>Uma trilha de estudo autodirigido para chegar a especialista em IA, começando pela base de computação e matemática e terminando em agentes de IA em produção. Cada etapa tem um projeto prático para colocar o que foi estudado em uso.</p>
-   <p>As aulas são públicas e gratuitas, de universidades e canais conhecidos, quase todas no YouTube.</p>
-   <h3>Certificados</h3>
+   <h2>Certificados e progresso</h2>
    <p>Ao terminar um curso, o site gera um certificado simbólico em imagem, com nome, escola, data, carga horária aproximada e temas estudados. Ao terminar todos, gera também um certificado final da trilha. Ele registra estudo por conta própria e não é emitido nem reconhecido pelas instituições que publicaram as aulas.</p>
   </div>
   <div>

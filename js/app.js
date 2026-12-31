@@ -1,6 +1,6 @@
 {
 /* ---------- estado ---------- */
-const KEY = "trilha-ia:progresso";
+const KEY = "trilha-ia-v2:progresso";
 const C = {};
 TRILHA.forEach(t => t.c.forEach(c => { c.et = t; C[c.id] = c; }));
 const S = { v: 1, done: {}, fim: {}, proj: {}, nome: AUTOR || "" };
@@ -60,7 +60,7 @@ function render() {
      <div class="acoes" data-ca="${c.id}"></div>
      <div class="cert" data-cx="${c.id}"></div>
     </article>`).join("")}
-    <div class="proj"><label class="chk"><input type="checkbox" data-p="${t.id}"><span><b>Projeto ${t.n === TRILHA.length ? "final" : "da etapa"}:</b> ${esc(t.p)}</span></label>${t.gh ? `<a class="ver" href="${esc(t.gh)}" target="_blank" rel="noopener">Ver meu projeto no GitHub</a>` : ""}</div>
+    <div class="proj"><label class="chk"><input type="checkbox" data-p="${t.id}"><span><b>Projeto ${t.id === "final" ? "final" : "da etapa"}:</b> ${esc(t.p)}</span></label>${t.gh ? `<a class="ver" href="${esc(t.gh)}" target="_blank" rel="noopener">Ver meu projeto no GitHub</a>` : ""}</div>
    </div>
   </section>`).join("");
   $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}"><p>Etapa ${t.n} · ${esc(c.i)}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></article>`).join("")).join("");
@@ -235,7 +235,7 @@ async function desenhar(c) {
   y += 46;
   const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
   const hv = c.h ? String(c.h).replace(".", ",") : ""; const bs = [];
-  if (hv) bs.push(["Carga horária aproximada", hv + " horas", 420]);
+  if (hv) bs.push(["Horas de vídeo, aproximadas", hv + (c.h > 1 ? " horas" : " hora"), 420]);
   bs.push(["Concluído em", dataExt(S.fim[c.id]), 520]);
   let bx = 90; for (const [a, b, w] of bs) { box(a, b, bx, w); bx += w + 20; }
   y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Conteúdos estudados", 90, y); y += 10;
@@ -248,7 +248,7 @@ async function desenhar(c) {
 
 const todos = () => TRILHA.flatMap(t => t.c);
 const fimTrilha = () => { const cs = todos(); if (!cs.every(c => cPct(c) === 100)) return ""; return cs.map(c => S.fim[c.id] || "").sort().pop() || hoje(); };
-const FINAL = { id: "trilha-completa", final: true, t: "Trilha completa", full: "Trilha para ser especialista em IA" };
+const FINAL = { id: "trilha-v2-completa", final: true, t: "Trilha completa", full: "Trilha para ser especialista em IA" };
 function corpoFinal(x, y, W, H, F, G, ink, soft, cv) {
   const cs = todos(), horas = cs.reduce((s, c) => s + (c.h || 0), 0);
   y += 58; x.fillStyle = soft; x.font = "400 28px " + F; x.fillText("concluiu, por conta própria, todos os cursos da", 90, y);
@@ -256,7 +256,7 @@ function corpoFinal(x, y, W, H, F, G, ink, soft, cv) {
   y += 44; x.fillStyle = soft; x.font = "400 22px " + F; x.fillText("Cursos de Harvard, MIT, Stanford, UC Berkeley e outras fontes. Certificado de progresso pessoal, não emitido pelas escolas.", 90, y);
   y += 36;
   const box = (lbl, val, bx, bw) => { x.fillStyle = "#eef0f5"; x.fillRect(bx, y, bw, 100); x.fillStyle = "#2fa56c"; x.fillRect(bx, y, 6, 100); x.fillStyle = soft; x.font = "600 20px " + F; x.fillText(lbl, bx + 24, y + 38); x.fillStyle = ink; x.font = "600 32px " + G; x.fillText(val, bx + 24, y + 80); };
-  let bx = 90; for (const [a, b, w] of [["Carga horária aproximada", String(Math.round(horas)) + " horas", 420], ["Concluída em", dataExt(fimTrilha()), 520]]) { box(a, b, bx, w); bx += w + 20; }
+  let bx = 90; for (const [a, b, w] of [["Horas de vídeo, aproximadas", String(Math.round(horas)) + " horas", 420], ["Concluída em", dataExt(fimTrilha()), 520]]) { box(a, b, bx, w); bx += w + 20; }
   y += 150; x.fillStyle = ink; x.font = "600 24px " + G; x.fillText("Cursos concluídos", 90, y); y += 10;
   const items = cs.map(c => c.ci ? c.t : c.t + " · " + c.i);
   const colW = (W - 200) / 2, per = Math.ceil(items.length / 2), rowH = Math.min(30, Math.floor((H - 110 - y) / per)), fz = Math.min(20, rowH - 6);
@@ -268,7 +268,7 @@ function corpoFinal(x, y, W, H, F, G, ink, soft, cv) {
 function legenda(c) {
   if (c.final) { const cs = todos(); return `Concluí todos os ${cs.length} cursos da minha Trilha para ser especialista em IA, com cerca de ${Math.round(cs.reduce((s, c) => s + (c.h || 0), 0))} horas de aulas de Harvard, MIT, Stanford, UC Berkeley e outras fontes.\n\nForam ${TRILHA.length} etapas, da computação e matemática até machine learning, deep learning, LLMs e agentes, cada uma com um projeto prático.\n\n#InteligenciaArtificial #MachineLearning #AprendizadoContinuo`; }
   const ks = (c.k || c.l).map(s => s.replace(/^(Aula|Parte|Módulo|Disciplina) \d+: /, "")).slice(0, 5);
-  const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#EngenhariaDeDados #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa" }[c.i] || "";
+  const tags = { "Harvard (CS50)": "#CS50 #Programacao", "MIT": "#MIT #DeepLearning", "3Blue1Brown": "#Matematica #MachineLearning", "Stanford Online": "#Stanford #MachineLearning", "Andrej Karpathy": "#LLM #IAGenerativa", "Berkeley RDI": "#AgentesDeIA #IAGenerativa", "DataTalksClub": "#MachineLearning #DataTalksClub", "Hamel Husain": "#LLMOps #IAGenerativa" }[c.i] || "";
   return `Concluí o estudo de ${c.full}, ${c.cap ? "com base " + c.cap : "com as aulas públicas de " + c.i}.\n\nOs principais temas foram: ${ks.join(", ")}.\n\nÉ mais uma etapa da minha trilha de estudos em inteligência artificial, um curso por vez.\n\n#InteligenciaArtificial ${tags} #AprendizadoContinuo`;
 }
 async function atualizarCert() { curCv = await desenhar(cur); $("cImg").src = curCv.toDataURL("image/png"); }

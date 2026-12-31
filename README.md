@@ -1,8 +1,8 @@
 # Trilha de IA
 
-Um site para acompanhar uma trilha de estudos de 10 etapas, do zero a especialista em inteligência artificial, de janeiro de 2027 a dezembro de 2028, com aulas gratuitas.
+Um site para acompanhar uma trilha de estudos de 11 etapas e 23 cursos, do zero a especialista em inteligência artificial, de janeiro de 2027 a dezembro de 2029, com aulas gratuitas.
 
-A trilha começa pela base de computação e matemática, passa por machine learning, deep learning, engenharia de dados e MLOps, e termina em LLMs e agentes de IA em produção. Cada etapa tem um projeto prático.
+A trilha segue a ordem teoria antes da prática: começa pela base de computação e matemática, passa pela teoria do machine learning, machine learning na prática, deep learning, teoria dos LLMs, aplicações com LLM, engenharia de dados, MLOps e agentes de IA, e termina construindo um modelo de linguagem do zero. Cada etapa tem um projeto prático.
 
 ## O que o site faz
 
@@ -10,8 +10,8 @@ A trilha começa pela base de computação e matemática, passa por machine lear
 - Deixa marcar cada aula assistida e cada projeto entregue.
 - Calcula a porcentagem de cada curso, de cada etapa e da trilha toda.
 - Mostra qual é a próxima aula.
-- Ao terminar um curso, gera um certificado simbólico em imagem (nome, escola, data, carga horária aproximada e temas estudados) e um texto pronto para o LinkedIn.
-- Ao terminar todos os cursos, gera um certificado final da trilha, com a carga horária total e a lista de cursos e escolas.
+- Ao terminar um curso, gera um certificado simbólico em imagem (nome, escola, data, horas de vídeo aproximadas e temas estudados) e um texto pronto para o LinkedIn.
+- Ao terminar todos os cursos, gera um certificado final da trilha, com o total de horas e a lista de cursos e escolas.
 - Guarda o progresso no navegador de quem abre o site, sem conta e sem servidor.
 - Tem um código de backup para levar o progresso de um aparelho para outro.
 
