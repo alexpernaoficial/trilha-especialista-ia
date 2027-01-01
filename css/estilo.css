@@ -38,10 +38,10 @@ h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 12px}
 .stats b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,30px);line-height:1.1;white-space:nowrap}
 .stats .big b{font-size:clamp(52px,9vw,84px);line-height:1}
 .stats .bt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.sbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0 4px}
+.stats .sbar{height:10px;padding:0;background:#20242e;border-radius:5px;overflow:hidden;margin:14px 0 4px}
 .sbar em{display:block;height:100%;width:0;background:var(--ok);border-radius:5px;transition:width .3s}
 .hrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
-.hrs div{background:none;padding:0}
+.stats .hrs div{background:none;padding:0}
 .hrs dt{font-size:13px;color:var(--soft)}
 .hrs dd{margin:2px 0 0;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,26px);line-height:1.1;white-space:nowrap}
 .snota{display:block;font-size:12px;color:var(--soft)}
