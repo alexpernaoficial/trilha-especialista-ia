@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=5">
+<link rel="stylesheet" href="css/estilo.css?v=6">
 </head>
 <body>
 <header class="band" id="topo">
@@ -27,12 +27,11 @@
     <p class="autor" id="autor" hidden></p>
    </div>
    <div class="stats" aria-live="polite">
-    <div class="big"><b id="sTot">0%</b><span>da trilha concluída</span></div>
+    <div class="big"><p class="bt"><b id="sTot">0%</b><span>do vídeo assistido</span></p><div class="sbar" aria-hidden="true"><em id="sBar"></em></div><dl class="hrs"><div><dt>Carga horária</dt><dd id="sCarga">0 h</dd></div><div><dt>Estudadas</dt><dd id="sFeito">0 h</dd></div><div><dt>Faltam</dt><dd id="sFalta">0 h</dd></div></dl><small class="snota">Horas de vídeo, contadas pela parte das aulas marcadas em cada curso, por isso aproximadas.</small></div>
     <div><b id="sAulas">0</b><span id="sAulasT">aulas assistidas</span></div>
     <div><b id="sCursos">0</b><span>cursos concluídos</span></div>
     <div><b id="sProj">0</b><span>projetos entregues</span></div>
    </div>
-   <p class="carga-t" id="carga"></p>
   </div>
   <svg id="mapa" role="img" aria-label="Mapa da trilha com as 11 etapas"></svg>
  </div>
@@ -155,8 +154,8 @@
  </div>
 </div>
 
-<script src="js/dados.js?v=5"></script>
-<script src="js/capas.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/dados.js?v=6"></script>
+<script src="js/capas.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

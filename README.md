@@ -8,7 +8,7 @@ A trilha segue a ordem teoria antes da prática: começa pela base de computaç�
 
 - Mostra a trilha como uma linha de metrô: cada etapa é uma estação que se acende conforme o progresso.
 - Dá a cada curso uma capa desenhada pelo próprio site, uma descrição curta, o nível, as horas de vídeo e um botão para assistir.
-- Mostra as horas de vídeo de cada curso, de cada etapa e da trilha toda.
+- Mostra as horas de vídeo de cada curso, de cada etapa e da trilha toda, e no topo a carga horária, as horas assistidas e as que faltam.
 - Apresenta o projeto de cada etapa como um cartão, com o nome, o que entregar e as ferramentas usadas.
 - Lista todos os cursos num catálogo com filtros por nível, duração do vídeo e situação.
 - Deixa marcar cada aula assistida e cada projeto entregue.

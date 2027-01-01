@@ -85,7 +85,6 @@ function render() {
   </section>`).join("");
   $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}" data-nv="${c.nv || ""}" data-dur="${c.h ? durC(c.h) : ""}">${capa(c, t.n)}<div class="cc"><p>Etapa ${t.n} · ${esc(c.i)}${c.nv ? ` · ${NIVEL[c.nv]}` : ""}${c.h ? ` · ${hh(c.h)}` : ""}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></div></article>`).join("")).join("");
   const H = hTot(), mx = Math.max(...TRILHA.map(hEt));
-  $("carga").textContent = `Carga total: ${hh(H)} de vídeo.`;
   $("horas").innerHTML = TRILHA.map(t => { const v = hEt(t); return `<li><a href="#etapa-${t.n}"><span class="hn">${t.n}</span><span class="hs">${esc(t.s)}</span></a><div class="htr"><i class="hv" style="width:${v / mx * 100}%;background:${FASE_COR(t.n)}"></i></div><span class="hl">${hh(v)} de vídeo</span></li>`; }).join("");
   const nc = TRILHA.reduce((s, t) => s + t.c.length, 0);
   $("autor").hidden = !AUTOR; if (AUTOR) $("autor").textContent = "Trilha de estudos de " + AUTOR;
@@ -121,7 +120,9 @@ function update() {
       if (cbt.dataset.st !== wb) { cbt.dataset.st = wb; cbt.innerHTML = livre ? `<button class="btn" type="button" data-cert="${c.id}">Gerar certificado</button>` : `<a class="btn linha" style="display:inline-grid;place-items:center;text-decoration:none" href="#curso-${c.id}">Ver na trilha</a>`; }
     });
   });
-  $("sTot").textContent = pct(A, B) + "%";
+  { const HT = hTot(), W = TRILHA.reduce((s, t) => s + t.c.reduce((x, c) => x + (c.h || 0) * got(c.id) / c.l.length, 0), 0), fr = HT ? W / HT : 0, CG = Math.round(HT / 10) * 10, feito = Math.round(fr * CG);
+    $("sTot").textContent = Math.floor(fr * 100) + "%"; $("sBar").style.width = fr * 100 + "%";
+    $("sCarga").textContent = hh(CG); $("sFeito").textContent = hh(feito); $("sFalta").textContent = hh(CG - feito); }
   $("sAulas").textContent = L; $("sAulasT").textContent = "de " + LT + " aulas assistidas";
   $("sCursos").textContent = CC + " de " + TRILHA.reduce((s, t) => s + t.c.length, 0);
   $("sProj").textContent = PP + " de " + TRILHA.length;
