@@ -1,6 +1,6 @@
 # Trilha de IA
 
-Um site para acompanhar uma trilha de estudos de 11 etapas e 23 cursos, do zero a especialista em inteligência artificial, de janeiro de 2027 a dezembro de 2029, com aulas gratuitas.
+Um site para acompanhar uma trilha de estudos de 11 etapas e 23 cursos, do zero a especialista em inteligência artificial, de janeiro a dezembro de 2027, com aulas gratuitas.
 
 A trilha segue a ordem teoria antes da prática: começa pela base de computação e matemática, passa pela teoria do machine learning, machine learning na prática, deep learning, teoria dos LLMs, aplicações com LLM, engenharia de dados, MLOps e agentes de IA, e termina construindo um modelo de linguagem do zero. Cada etapa tem um projeto prático.
 

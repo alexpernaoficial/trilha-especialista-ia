@@ -51,7 +51,7 @@ function render() {
     <span class="pct" data-tp="${t.n}">0%</span>
     <div class="bar" data-tb="${t.n}"><em style="width:0"></em></div>
     <p class="obj">${esc(t.g)}</p>
-    <dl class="carga"><div><dt>Vídeo</dt><dd>${hh(hEt(t))}</dd></div><div><dt>Período</dt><dd>${mesesEt(t.n - 1)} meses</dd></div></dl>
+    <dl class="carga"><div><dt>Vídeo</dt><dd>${hh(hEt(t))}</dd></div><div><dt>Período</dt><dd>${mesesEt(t.n - 1)} ${mesesEt(t.n - 1) === 1 ? "mês" : "meses"}</dd></div></dl>
     ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
     ${t.ex ? `<div class="pre"><b>Extra opcional:</b><ul class="ex">${t.ex.map(e => `<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>: ${esc(e.d)}</li>`).join("")}</ul></div>` : ""}
    </aside>
