@@ -17,7 +17,6 @@ const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julh
 const mesAno = s => { const [y, m] = s.split("-").map(Number); return MES[m - 1] + " " + y; };
 const NIVEL = ["", "Iniciante", "Intermediário", "Avançado"];
 const hh = h => (Math.round(h * 10) / 10).toLocaleString("pt-BR") + " h";
-const est = h => Math.round(h * 2).toLocaleString("pt-BR") + " a " + Math.round(h * 3).toLocaleString("pt-BR") + " h";
 const hEt = t => t.c.reduce((s, c) => s + (c.h || 0), 0);
 const hTot = () => TRILHA.reduce((s, t) => s + hEt(t), 0);
 const durC = h => h <= 5 ? 1 : h <= 20 ? 2 : 3;
@@ -52,7 +51,7 @@ function render() {
     <span class="pct" data-tp="${t.n}">0%</span>
     <div class="bar" data-tb="${t.n}"><em style="width:0"></em></div>
     <p class="obj">${esc(t.g)}</p>
-    <dl class="carga"><div><dt>Vídeo</dt><dd>${hh(hEt(t))}</dd></div><div><dt>Estudo estimado</dt><dd>${est(hEt(t))}</dd></div><div><dt>Período</dt><dd>${mesesEt(t.n - 1)} meses</dd></div></dl>
+    <dl class="carga"><div><dt>Vídeo</dt><dd>${hh(hEt(t))}</dd></div><div><dt>Período</dt><dd>${mesesEt(t.n - 1)} meses</dd></div></dl>
     ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
     ${t.ex ? `<div class="pre"><b>Extra opcional:</b><ul class="ex">${t.ex.map(e => `<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>: ${esc(e.d)}</li>`).join("")}</ul></div>` : ""}
    </aside>
@@ -64,7 +63,7 @@ function render() {
      <p class="cn">Curso ${ci + 1} de ${t.c.length}${c.nv ? ` <span class="nv nv${c.nv}">${NIVEL[c.nv]}</span>` : ""}</p>
      <div class="ch"><h3>${esc(c.t)}</h3><span class="num" data-cp="${c.id}">0%</span></div>
      ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
-     <ul class="fatos"><li>${esc(c.i)}</li><li>${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}</li>${c.h ? `<li>${hh(c.h)} de vídeo</li><li>${est(c.h)} de estudo</li>` : ""}</ul>
+     <ul class="fatos"><li>${esc(c.i)}</li><li>${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}</li>${c.h ? `<li>${hh(c.h)} de vídeo</li>` : ""}</ul>
      <div class="bar" data-cb="${c.id}"><em style="width:0"></em></div>
      <div class="irl">${botaoCurso(c)}</div>
      <details data-d="${c.id}">
@@ -85,9 +84,9 @@ function render() {
    </div>
   </section>`).join("");
   $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}" data-nv="${c.nv || ""}" data-dur="${c.h ? durC(c.h) : ""}">${capa(c, t.n)}<div class="cc"><p>Etapa ${t.n} · ${esc(c.i)}${c.nv ? ` · ${NIVEL[c.nv]}` : ""}${c.h ? ` · ${hh(c.h)}` : ""}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></div></article>`).join("")).join("");
-  const H = hTot(), mx = Math.max(...TRILHA.map(hEt)) * 3;
-  $("carga").textContent = `Carga total: ${hh(H)} de vídeo e ${est(H)} de estudo com exercícios e projetos, uma estimativa.`;
-  $("horas").innerHTML = TRILHA.map(t => { const v = hEt(t); return `<li><a href="#etapa-${t.n}"><span class="hn">${t.n}</span><span class="hs">${esc(t.s)}</span></a><div class="htr"><i class="hv" style="width:${v / mx * 100}%;background:${FASE_COR(t.n)}"></i><i class="he" style="width:${v * 2 / mx * 100}%;background:${FASE_COR(t.n)}"></i></div><span class="hl">${hh(v)} de vídeo · ${est(v)} de estudo</span></li>`; }).join("");
+  const H = hTot(), mx = Math.max(...TRILHA.map(hEt));
+  $("carga").textContent = `Carga total: ${hh(H)} de vídeo.`;
+  $("horas").innerHTML = TRILHA.map(t => { const v = hEt(t); return `<li><a href="#etapa-${t.n}"><span class="hn">${t.n}</span><span class="hs">${esc(t.s)}</span></a><div class="htr"><i class="hv" style="width:${v / mx * 100}%;background:${FASE_COR(t.n)}"></i></div><span class="hl">${hh(v)} de vídeo</span></li>`; }).join("");
   const nc = TRILHA.reduce((s, t) => s + t.c.length, 0);
   $("autor").hidden = !AUTOR; if (AUTOR) $("autor").textContent = "Trilha de estudos de " + AUTOR;
   document.querySelector(".lead").textContent = `${TRILHA.length} etapas, ${nc} cursos e ${TRILHA.length} projetos práticos, ${PERIODO}. Aulas de universidades e canais de referência, marcadas uma a uma.`;

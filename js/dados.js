@@ -7,7 +7,7 @@
   l (aulas), k (temas do certificado), x (nota), d (descrição curta), nv (nível: 1 iniciante, 2 intermediário,
   3 avançado), sig (texto da capa) e m (desenho da capa: code, py, db, term, chat, vec, curve, dist, search, nn,
   scatter, gpt, tok, rag, gauge, pipe, box, chip, agent).
-  Horas: h é a duração aproximada dos vídeos. O tempo de estudo do site é uma estimativa de 2 a 3 vezes esse valor.
+  Horas: h é a duração aproximada dos vídeos.
 */
 const AUTOR = "";
 const PERIODO = "de janeiro de 2027 a dezembro de 2029";
