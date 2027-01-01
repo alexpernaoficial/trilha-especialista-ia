@@ -551,8 +551,8 @@ const TRILHA = [
   "q": "outubro a dezembro de 2028",
   "ini": "2028-10",
   "g": "Construir um app que responde com base em documentos e provar, com números, que ele acerta.",
-  "p": "Um assistente no ar que responde dúvidas sobre a LGPD citando o artigo da lei, com 50 perguntas de teste, um juiz com LLM e um painel com a taxa de acerto.",
-  "pre": "A teoria da etapa 6 e o Docker da etapa 4.",
+  "p": "Um assistente no ar que responde dúvidas sobre a LGPD citando o artigo da lei, feito com LangChain e LangGraph e publicado na AWS, com o Bedrock como modelo. Tem 50 perguntas de teste, um juiz com LLM e um painel com a taxa de acerto. A nuvem pode gerar custo: antes de começar, crie um alerta de gasto na conta e desligue o que não estiver usando.",
+  "pre": "A teoria da etapa 6, o Docker da etapa 4 e o básico da AWS que você estuda em paralelo desde a etapa 4.",
   "gh": "",
   "c": [
    {
@@ -750,7 +750,7 @@ const TRILHA = [
   "q": "outubro a dezembro de 2029",
   "ini": "2029-10",
   "g": "Construir agentes que usam ferramentas e funcionam em produção, com os riscos sob controle.",
-  "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente que usa o assistente da LGPD e uma ferramenta, no ar com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês.",
+  "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente feito com LangGraph que usa o assistente da LGPD e uma ferramenta, no ar na mesma conta da AWS com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês. Mantenha o alerta de gasto ligado e desligue os recursos quando terminar de gravar.",
   "pre": "Tudo o que veio antes, principalmente as etapas 6, 7 e 9.",
   "gh": "",
   "c": [
