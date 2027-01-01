@@ -27,7 +27,11 @@ const DESENHO = {
 };
 
 function capa(c, n) {
-  const k = FASE_COR(n), sig = c.sig || c.t, fs = sig.length > 12 ? 22 : sig.length > 8 ? 27 : 34;
+  const k = FASE_COR(n), sig = c.sig || c.t;
+  let linhas = [sig];
+  if (sig.length > 10 && sig.includes(" ")) { const m = sig.length / 2; let best = -1; for (let i = 0; i < sig.length; i++) if (sig[i] === " " && (best < 0 || Math.abs(i - m) < Math.abs(best - m))) best = i; linhas = [sig.slice(0, best), sig.slice(best + 1)]; }
+  const maior = Math.max(...linhas.map(l => l.length)), fs = Math.min(linhas.length > 1 ? 26 : 34, Math.floor(165 / (maior * 0.62)));
+  const y0 = linhas.length > 1 ? 62 : 72 + (34 - fs) / 3;
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-  return `<svg class="capa" viewBox="0 0 320 120" role="img" aria-label="Capa do curso ${esc(c.t)}" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#10131d"/><circle cx="262" cy="60" r="70" fill="${k}" opacity=".07"/><rect x="0" y="0" width="5" height="120" fill="${k}"/><text x="20" y="40" font-family="Inter,sans-serif" font-size="12" fill="#9aa1b2">${esc(c.i)}</text><text x="20" y="${72 + (34 - fs) / 3}" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="${fs}" fill="#fff">${esc(sig)}</text><text x="20" y="98" font-family="Inter,sans-serif" font-size="12" fill="${k}">Etapa ${n}</text>${(DESENHO[c.m] || DESENHO.code)(k)}</svg>`;
+  return `<svg class="capa" viewBox="0 0 320 120" role="img" aria-label="Capa do curso ${esc(c.t)}" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#10131d"/><circle cx="262" cy="60" r="70" fill="${k}" opacity=".07"/><rect x="0" y="0" width="5" height="120" fill="${k}"/><text x="20" y="${linhas.length > 1 ? 32 : 40}" font-family="Inter,sans-serif" font-size="12" fill="#9aa1b2">${esc(c.i)}</text>${linhas.map((l, i) => `<text x="20" y="${y0 + i * (fs + 2)}" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="${fs}" fill="#fff">${esc(l)}</text>`).join("")}<text x="20" y="${linhas.length > 1 ? 108 : 98}" font-family="Inter,sans-serif" font-size="12" fill="${k}">Etapa ${n}</text>${(DESENHO[c.m] || DESENHO.code)(k)}</svg>`;
 }
