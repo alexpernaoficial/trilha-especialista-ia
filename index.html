@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080b">
 <title>Trilha de IA, do zero a especialista</title>
-<meta name="claude:search" content="Um site de estudos com uma trilha de onze etapas em inteligência artificial, desenhada como um mapa de linha de metrô com estações que se acendem conforme o progresso. A pessoa marca as aulas assistidas, vê a porcentagem de cada curso e etapa e gera certificados simbólicos de estudo autodirigido. Parece uma área do aluno, em tema escuro com detalhes em verde.">
+<meta name="claude:search" content="Um site de estudos com uma trilha de onze etapas em inteligência artificial, desenhada como um mapa de linha de metrô com estações que se acendem conforme o progresso. Cada curso tem uma capa desenhada, uma descrição curta, as horas de vídeo e um botão para assistir, e cada etapa mostra o tempo de estudo e um projeto prático. A pessoa marca as aulas assistidas, filtra os cursos por nível e duração e gera certificados simbólicos de estudo autodirigido. Parece uma área do aluno de plataforma de cursos, em tema escuro com detalhes coloridos.">
 <meta name="description" content="Trilha de estudos de IA em 11 etapas, com aulas gratuitas, projetos e certificados simbólicos de estudo autodirigido.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
  <div class="in">
   <nav aria-label="Principal">
    <a class="marca" href="#topo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22 C6 12 22 16 22 6" stroke="#4fd894" stroke-width="2.5" fill="none"/><circle cx="6" cy="22" r="4" fill="#4fd894"/><circle cx="22" cy="6" r="4" fill="#fff"/></svg>Trilha de IA</a>
-   <ul><li><a href="#trilha">O que é</a></li><li><a href="#antes">Antes de começar</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#certificados">Certificados</a></li><li><a href="#sobre">Progresso</a></li></ul>
+   <ul><li><a href="#trilha">O que é</a></li><li><a href="#antes">Antes de começar</a></li><li><a href="#etapas">Etapas</a></li><li><a href="#certificados">Cursos</a></li><li><a href="#sobre">Progresso</a></li></ul>
   </nav>
   <div class="hero">
    <div>
@@ -32,6 +32,7 @@
     <div><b id="sCursos">0</b><span>cursos concluídos</span></div>
     <div><b id="sProj">0</b><span>projetos entregues</span></div>
    </div>
+   <p class="carga-t" id="carga"></p>
   </div>
   <svg id="mapa" role="img" aria-label="Mapa da trilha com as 11 etapas"></svg>
  </div>
@@ -60,6 +61,9 @@
    <li><span>Etapas 5 a 7 · 2028</span><b>Redes neurais e LLMs</b><p>Entender a tecnologia por trás do ChatGPT e criar um assistente que responde com base em documentos.</p><a href="#etapa-5">Ver a fase</a></li>
    <li><span>Etapas 8 a 11 · 2029</span><b>Produção e especialização</b><p>Cuidar dos dados, manter modelos funcionando, construir um LLM do zero e criar agentes de IA.</p><a href="#etapa-8">Ver a fase</a></li>
   </ol>
+  <h3 class="fasesT">Quanto tempo cada etapa pede</h3>
+  <p class="hleg"><span><i class="hv"></i>Horas de vídeo</span><span><i class="he"></i>Estudo estimado, de 2 a 3 vezes o vídeo, com exercícios e o projeto</span></p>
+  <ol class="horas" id="horas"></ol>
   <p class="aviso">Esta é uma trilha independente de estudo. Não é um curso oficial das universidades citadas e não garante emprego. As datas são uma sugestão: comece quando quiser e siga no seu ritmo.</p>
  </div>
 </section>
@@ -88,8 +92,14 @@
 
 <section class="band" id="certificados">
  <div class="in">
-  <h2>Certificados</h2>
-  <p class="intro">Cada curso libera um certificado simbólico quando chega a 100%, e a trilha completa libera um certificado final. <span id="certN"></span></p>
+  <h2>Todos os cursos e certificados</h2>
+  <p class="intro">Os 23 cursos num lugar só. Cada curso libera um certificado simbólico quando chega a 100%, e a trilha completa libera um certificado final. <span id="certN"></span></p>
+  <div class="filtros" aria-label="Filtrar cursos">
+   <div class="fg"><span>Nível</span><div class="chips" data-f="nv"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="1" aria-pressed="false">Iniciante</button><button type="button" data-v="2" aria-pressed="false">Intermediário</button><button type="button" data-v="3" aria-pressed="false">Avançado</button></div></div>
+   <div class="fg"><span>Duração do vídeo</span><div class="chips" data-f="dur"><button type="button" data-v="" aria-pressed="true">Todas</button><button type="button" data-v="1" aria-pressed="false">Até 5 h</button><button type="button" data-v="2" aria-pressed="false">5 a 20 h</button><button type="button" data-v="3" aria-pressed="false">Mais de 20 h</button></div></div>
+   <div class="fg"><span>Situação</span><div class="chips" data-f="st"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="0" aria-pressed="false">A começar</button><button type="button" data-v="1" aria-pressed="false">Em andamento</button><button type="button" data-v="2" aria-pressed="false">Concluídos</button></div></div>
+  </div>
+  <p class="msg" id="fN" aria-live="polite"></p>
   <div class="certs" id="certs"></div>
   <article class="final" id="certFinal"></article>
  </div>
@@ -147,6 +157,7 @@
 </div>
 
 <script src="js/dados.js"></script>
+<script src="js/capas.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

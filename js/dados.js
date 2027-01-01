@@ -1,9 +1,13 @@
 /*
   Dados da trilha. Para personalizar, edite só este arquivo.
   AUTOR: o nome que aparece no topo e no certificado (deixe "" para não mostrar).
-  Etapa: n, id, s (nome curto do mapa), t (título), q (quando), ini, g (objetivo), p (projeto), pre, gh (link do projeto) e c (cursos).
+  Etapa: n, id, s (nome curto do mapa), t (título), q (quando), ini, g (objetivo), p (projeto), pt (nome do projeto),
+  tags (o que o projeto usa), pre, ex (extras opcionais), gh (link do projeto) e c (cursos).
   Curso: id, t, full (nome no certificado), i (quem publicou), h (horas de vídeo), u (link das aulas),
-  l (aulas), k (temas do certificado), x (nota).
+  l (aulas), k (temas do certificado), x (nota), d (descrição curta), nv (nível: 1 iniciante, 2 intermediário,
+  3 avançado), sig (texto da capa) e m (desenho da capa: code, py, db, term, chat, vec, curve, dist, search, nn,
+  scatter, gpt, tok, rag, gauge, pipe, box, chip, agent).
+  Horas: h é a duração aproximada dos vídeos. O tempo de estudo do site é uma estimativa de 2 a 3 vezes esse valor.
 */
 const AUTOR = "";
 const PERIODO = "de janeiro de 2027 a dezembro de 2029";
@@ -54,7 +58,11 @@ const TRILHA = [
      "Web com HTML, CSS, JavaScript e Flask",
      "Inteligência artificial"
     ],
-    "x": "As últimas aulas da playlist trazem IA e o encerramento do curso. "
+    "x": "As últimas aulas da playlist trazem IA e o encerramento do curso. ",
+    "nv": 1,
+    "sig": "CS50x",
+    "m": "code",
+    "d": "O curso de introdução à computação mais famoso de Harvard, em português. Vai do Scratch à linguagem C, passando por algoritmos, memória, estruturas de dados, Python, SQL e web."
    },
    {
     "id": "cs50p",
@@ -75,7 +83,11 @@ const TRILHA = [
      "Aula 8: Programação orientada a objetos",
      "Aula 9: Et cetera"
     ],
-    "x": "Playlist oficial do canal CS50, com 11 vídeos: a introdução e as aulas 0 a 9. Em inglês, com legenda traduzida automaticamente para português: Configurações, Legendas, Traduzir automaticamente, Português."
+    "x": "Playlist oficial do canal CS50, com 11 vídeos: a introdução e as aulas 0 a 9. Em inglês, com legenda traduzida automaticamente para português: Configurações, Legendas, Traduzir automaticamente, Português.",
+    "nv": 1,
+    "sig": "CS50P",
+    "m": "py",
+    "d": "Python do zero: funções, condicionais, laços, exceções, bibliotecas, testes, arquivos, expressões regulares e orientação a objetos, com exercícios a cada aula."
    },
    {
     "id": "cs50sql",
@@ -94,7 +106,11 @@ const TRILHA = [
      "Aula 5: Otimizando",
      "Aula 6: Escalando"
     ],
-    "x": "Playlist oficial do canal CS50, gravada em 2023, em inglês. Dá para assistir com a legenda traduzida: Configurações, Legendas, Traduzir automaticamente, Português."
+    "x": "Playlist oficial do canal CS50, gravada em 2023, em inglês. Dá para assistir com a legenda traduzida: Configurações, Legendas, Traduzir automaticamente, Português.",
+    "nv": 1,
+    "sig": "CS50 SQL",
+    "m": "db",
+    "d": "Bancos de dados com SQL: consultas, relacionar tabelas, desenhar um banco, escrever dados, views, índices para deixar rápido e como escalar."
    },
    {
     "id": "missing",
@@ -113,7 +129,11 @@ const TRILHA = [
      "Programação com agentes de IA",
      "Além do código",
      "Qualidade de código"
-    ]
+    ],
+    "nv": 1,
+    "sig": "Missing Semester",
+    "m": "term",
+    "d": "As ferramentas do dia a dia que as faculdades não ensinam: terminal, editor, Git, depuração, empacotar código e programar com agentes de IA."
    },
    {
     "id": "howuse",
@@ -138,8 +158,19 @@ const TRILHA = [
      "Documentos",
      "Interpretador de código e análise de dados"
     ],
-    "x": "Assista pensando em como usar cada recurso para estudar e trabalhar melhor."
+    "x": "Assista pensando em como usar cada recurso para estudar e trabalhar melhor.",
+    "nv": 1,
+    "sig": "How I use LLMs",
+    "m": "chat",
+    "d": "Um tour prático pelos assistentes de IA de hoje: escolher o modelo, raciocínio, busca, documentos, análise de dados, voz, imagem e memória."
    }
+  ],
+  "pt": "Perguntas respondidas com SQL",
+  "tags": [
+   "Python",
+   "SQL",
+   "SQLite",
+   "Git"
   ]
  },
  {
@@ -179,7 +210,11 @@ const TRILHA = [
      "Um atalho para calcular autovalores",
      "Espaços vetoriais abstratos"
     ],
-    "x": "Assista cada vídeo duas vezes: uma para entender e outra para refazer no papel."
+    "x": "Assista cada vídeo duas vezes: uma para entender e outra para refazer no papel.",
+    "nv": 1,
+    "sig": "Álgebra Linear",
+    "m": "vec",
+    "d": "Álgebra linear com animações: vetores, matrizes como transformações do espaço, determinante, inversa, produto escalar, mudança de base e autovetores."
    },
    {
     "id": "calc",
@@ -202,7 +237,11 @@ const TRILHA = [
      "Séries de Taylor",
      "Vídeo 12 da playlist"
     ],
-    "x": "A série não chega a derivadas parciais, e o CS229 precisa delas. Veja esse ponto na Khan Academy em português, em cálculo multivariável, antes da etapa 3."
+    "x": "A série não chega a derivadas parciais, e o CS229 precisa delas. Veja esse ponto na Khan Academy em português, em cálculo multivariável, antes da etapa 3.",
+    "nv": 1,
+    "sig": "Cálculo",
+    "m": "curve",
+    "d": "Cálculo visual: derivadas, regra da cadeia, o número e, limites, integrais e séries de Taylor, entendendo a geometria antes das fórmulas."
    },
    {
     "id": "prob",
@@ -219,7 +258,11 @@ const TRILHA = [
      "Teorema de Bayes",
      "Teorema central do limite"
     ],
-    "x": "O segundo vídeo está em youtube.com/watch?v=zeJD6dqJ5lo"
+    "x": "O segundo vídeo está em youtube.com/watch?v=zeJD6dqJ5lo",
+    "nv": 1,
+    "sig": "Bayes",
+    "m": "dist",
+    "d": "Dois vídeos curtos: o teorema de Bayes, para atualizar uma crença com dados novos, e o teorema central do limite."
    },
    {
     "id": "cs109",
@@ -270,8 +313,19 @@ const TRILHA = [
      "Máxima verossimilhança",
      "Regressão logística"
     ],
-    "x": "Curso de 2022, do canal oficial Stanford Online. É a base de probabilidade que o CS229 pede na etapa 3. Tem tradução para português: veja na engrenagem do vídeo."
+    "x": "Curso de 2022, do canal oficial Stanford Online. É a base de probabilidade que o CS229 pede na etapa 3. Tem tradução para português: veja na engrenagem do vídeo.",
+    "nv": 2,
+    "sig": "CS109",
+    "m": "dist",
+    "d": "Probabilidade para quem programa: contagem, variáveis aleatórias, distribuições, inferência, máxima verossimilhança e a ponte para o machine learning."
    }
+  ],
+  "pt": "Regressão linear do zero",
+  "tags": [
+   "Python",
+   "NumPy",
+   "Gradiente",
+   "Jupyter"
   ]
  },
  {
@@ -303,7 +357,11 @@ const TRILHA = [
      "Aula 5: Redes neurais",
      "Aula 6: Linguagem"
     ],
-    "x": "Playlist oficial do canal CS50. As aulas 0 a 5 foram gravadas em 2020 e a aula 6 em 2023, em inglês, com legenda traduzida. Faça antes do CS229: aqui você entende as ideias com Python, lá você vê a matemática."
+    "x": "Playlist oficial do canal CS50. As aulas 0 a 5 foram gravadas em 2020 e a aula 6 em 2023, em inglês, com legenda traduzida. Faça antes do CS229: aqui você entende as ideias com Python, lá você vê a matemática.",
+    "nv": 2,
+    "sig": "CS50 AI",
+    "m": "search",
+    "d": "As ideias centrais da IA em Python: busca, lógica, incerteza, otimização, aprendizado, redes neurais e linguagem, com um projeto por aula."
    },
    {
     "id": "nn3b",
@@ -326,7 +384,11 @@ const TRILHA = [
      "Gradiente descendente",
      "Backpropagation",
      "Transformers e atenção"
-    ]
+    ],
+    "nv": 1,
+    "sig": "Redes Neurais",
+    "m": "nn",
+    "d": "Série visual que mostra como uma rede neural aprende com gradiente descendente e backpropagation, e como transformers e atenção funcionam."
    },
    {
     "id": "cs229",
@@ -364,8 +426,19 @@ const TRILHA = [
      "LLMs e transformers",
      "Aprendizado por reforço"
     ],
-    "x": "Playlist completa do canal oficial Stanford Online, com 17 aulas. Tem dublagem automática do YouTube: em Configurações, Faixa de áudio, escolha Português. A playlist pula as aulas 15, 17 e 19, e no YouTube as aulas 18 e 20 aparecem com o mesmo título da aula 10."
+    "x": "Playlist completa do canal oficial Stanford Online, com 17 aulas. Tem dublagem automática do YouTube: em Configurações, Faixa de áudio, escolha Português. A playlist pula as aulas 15, 17 e 19, e no YouTube as aulas 18 e 20 aparecem com o mesmo título da aula 10.",
+    "nv": 3,
+    "sig": "CS229",
+    "m": "scatter",
+    "d": "O curso de machine learning de Stanford com a matemática completa: aprendizado supervisionado, redes neurais, k-means, PCA, difusão, LLMs e aprendizado por reforço."
    }
+  ],
+  "pt": "Algoritmos de ML feitos à mão",
+  "tags": [
+   "NumPy",
+   "Regressão logística",
+   "K-means",
+   "Rede neural"
   ]
  },
  {
@@ -406,8 +479,19 @@ const TRILHA = [
      "Redes neurais",
      "Serverless e Kubernetes"
     ],
-    "x": "O curso não tem módulo 7. A maior parte dos vídeos é de 2021, com aulas ao vivo de 2025 sobre AWS Lambda, FastAPI e Kubernetes. Onde o vídeo usar Flask ou TensorFlow, siga o material do GitHub (github.com/DataTalksClub/machine-learning-zoomcamp), que já traz FastAPI e PyTorch. O certificado oficial só sai para quem faz a turma ao vivo. A de 2026 começou em setembro."
+    "x": "O curso não tem módulo 7. A maior parte dos vídeos é de 2021, com aulas ao vivo de 2025 sobre AWS Lambda, FastAPI e Kubernetes. Onde o vídeo usar Flask ou TensorFlow, siga o material do GitHub (github.com/DataTalksClub/machine-learning-zoomcamp), que já traz FastAPI e PyTorch. O certificado oficial só sai para quem faz a turma ao vivo. A de 2026 começou em setembro.",
+    "nv": 2,
+    "sig": "ML Zoomcamp",
+    "m": "scatter",
+    "d": "Machine learning na prática, com projetos: regressão, classificação, métricas, árvores e ensembles, deep learning e como colocar o modelo no ar com Docker e Kubernetes."
    }
+  ],
+  "pt": "Modelo no ar com uma API",
+  "tags": [
+   "scikit-learn",
+   "FastAPI",
+   "Docker",
+   "Métricas"
   ]
  },
  {
@@ -452,7 +536,11 @@ const TRILHA = [
      "Aprendizado por reforço profundo",
      "Fine-tuning de LLM"
     ],
-    "x": "As aulas da edição 2027 acontecem de 4 a 8 de janeiro de 2027 e os vídeos saem depois. A playlist junta várias edições: assista só a mais recente."
+    "x": "As aulas da edição 2027 acontecem de 4 a 8 de janeiro de 2027 e os vídeos saem depois. A playlist junta várias edições: assista só a mais recente.",
+    "nv": 2,
+    "sig": "MIT 6.S191",
+    "m": "nn",
+    "d": "O bootcamp de deep learning do MIT: redes de sequência, visão computacional, modelos generativos, aprendizado por reforço e laboratórios em Python."
    },
    {
     "id": "z2h",
@@ -480,8 +568,19 @@ const TRILHA = [
      "Tokenização",
      "Reproduzir o GPT-2"
     ],
-    "x": "Programe junto, pausando o vídeo. Reproduzir o GPT-2 inteiro pede placa de vídeo alugada, então aqui basta assistir."
+    "x": "Programe junto, pausando o vídeo. Reproduzir o GPT-2 inteiro pede placa de vídeo alugada, então aqui basta assistir.",
+    "nv": 3,
+    "sig": "Zero to Hero",
+    "m": "gpt",
+    "d": "Redes neurais escritas linha por linha, do backpropagation do zero até construir um GPT e reproduzir o GPT-2, programando junto com o vídeo."
    }
+  ],
+  "pt": "Classificador de imagens e mini GPT",
+  "tags": [
+   "PyTorch",
+   "Visão computacional",
+   "Transformers",
+   "Página web"
   ]
  },
  {
@@ -519,7 +618,11 @@ const TRILHA = [
      "Alucinações e uso de ferramentas",
      "Modelos de raciocínio"
     ],
-    "x": "É um vídeo só, longo. Marque cada parte conforme avança. Veja antes do LLM Zoomcamp, para saber o que acontece dentro do modelo que você vai usar."
+    "x": "É um vídeo só, longo. Marque cada parte conforme avança. Veja antes do LLM Zoomcamp, para saber o que acontece dentro do modelo que você vai usar.",
+    "nv": 1,
+    "sig": "LLMs por dentro",
+    "m": "tok",
+    "d": "Como um LLM como o ChatGPT é feito, do começo ao fim: dados, tokens, pré-treino, pós-treino, alucinações, ferramentas e modelos de raciocínio."
    },
    {
     "id": "cme295",
@@ -539,8 +642,19 @@ const TRILHA = [
      "Aula 8: LLMs de difusão",
      "Aula 9: Tendências"
     ],
-    "x": "Playlist completa do canal oficial Stanford Online, com 9 aulas. Em inglês, com legenda. Se aparecer a faixa de áudio em português (Configurações, Faixa de áudio), escolha Português; se não, use Legendas, Traduzir automaticamente, Português."
+    "x": "Playlist completa do canal oficial Stanford Online, com 9 aulas. Em inglês, com legenda. Se aparecer a faixa de áudio em português (Configurações, Faixa de áudio), escolha Português; se não, use Legendas, Traduzir automaticamente, Português.",
+    "nv": 3,
+    "sig": "CME295",
+    "m": "tok",
+    "d": "Transformers e LLMs em nível de faculdade: arquitetura, treino, aprendizado por reforço, sistemas com LLM, agentes, avaliação e tendências."
    }
+  ],
+  "pt": "Ajuste fino de um modelo aberto",
+  "tags": [
+   "Fine-tuning",
+   "Modelos abertos",
+   "PyTorch",
+   "Avaliação"
   ]
  },
  {
@@ -553,7 +667,28 @@ const TRILHA = [
   "g": "Construir um app que responde com base em documentos e provar, com números, que ele acerta.",
   "p": "Um assistente no ar que responde dúvidas sobre a LGPD citando o artigo da lei, feito com LangChain e LangGraph e publicado na AWS, com o Bedrock como modelo. Tem 50 perguntas de teste, um juiz com LLM e um painel com a taxa de acerto. A nuvem pode gerar custo: antes de começar, crie um alerta de gasto na conta e desligue o que não estiver usando.",
   "pre": "A teoria da etapa 6, o Docker da etapa 4 e o básico da AWS que você estuda em paralelo desde a etapa 4.",
-  "ex": [{"t": "Claude Platform 101", "u": "https://academy.claude.com/courses/claude-platform-101", "d": "curso grátis da Claude Academy, da primeira chamada à API até um agente. Para programar junto, a API cobra pelo uso."}, {"t": "Build an MCP server", "u": "https://academy.claude.com/courses/build-an-mcp-server", "d": "curso grátis da Claude Academy sobre como ligar o Claude a outros sistemas com MCP."}, {"t": "Documentação da API do Claude", "u": "https://platform.claude.com/docs/en/get-started", "d": "os primeiros passos oficiais para usar a API."}, {"t": "Documentação do MCP", "u": "https://modelcontextprotocol.io/docs/getting-started/intro", "d": "o que é o MCP e como montar servidores e clientes."}],
+  "ex": [
+   {
+    "t": "Claude Platform 101",
+    "u": "https://academy.claude.com/courses/claude-platform-101",
+    "d": "curso grátis da Claude Academy, da primeira chamada à API até um agente. Para programar junto, a API cobra pelo uso."
+   },
+   {
+    "t": "Build an MCP server",
+    "u": "https://academy.claude.com/courses/build-an-mcp-server",
+    "d": "curso grátis da Claude Academy sobre como ligar o Claude a outros sistemas com MCP."
+   },
+   {
+    "t": "Documentação da API do Claude",
+    "u": "https://platform.claude.com/docs/en/get-started",
+    "d": "os primeiros passos oficiais para usar a API."
+   },
+   {
+    "t": "Documentação do MCP",
+    "u": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "d": "o que é o MCP e como montar servidores e clientes."
+   }
+  ],
   "gh": "",
   "c": [
    {
@@ -581,7 +716,11 @@ const TRILHA = [
      "Monitoramento",
      "Busca híbrida e reranking"
     ],
-    "x": "Vídeos gravados em 2026. Não precisa de placa de vídeo nem de experiência com ML. O curso estima de 1 a 5 dólares em uso de API."
+    "x": "Vídeos gravados em 2026. Não precisa de placa de vídeo nem de experiência com ML. O curso estima de 1 a 5 dólares em uso de API.",
+    "nv": 2,
+    "sig": "LLM Zoomcamp",
+    "m": "rag",
+    "d": "Como montar apps que respondem com base em documentos: RAG, busca vetorial, orquestração, avaliação e monitoramento, até um projeto completo."
    },
    {
     "id": "evals",
@@ -606,8 +745,19 @@ const TRILHA = [
      "Análise de erros",
      "Casos reais de empresas"
     ],
-    "x": "São 37 palestras. Marque cada bloco de cinco quando terminar."
+    "x": "São 37 palestras. Marque cada bloco de cinco quando terminar.",
+    "nv": 2,
+    "sig": "LLM Evals",
+    "m": "gauge",
+    "d": "Como medir se um app com LLM funciona de verdade: análise de erros, casos de teste, LLM como juiz e exemplos de empresas reais."
    }
+  ],
+  "pt": "Assistente da LGPD com RAG",
+  "tags": [
+   "LangChain",
+   "LangGraph",
+   "AWS Bedrock",
+   "LLM como juiz"
   ]
  },
  {
@@ -648,8 +798,19 @@ const TRILHA = [
      "Spark",
      "Streaming com Kafka"
     ],
-    "x": "São 69 vídeos. Marque cada módulo quando terminar os vídeos dele. Quando houver duas versões da mesma aula, fique com a mais nova."
+    "x": "São 69 vídeos. Marque cada módulo quando terminar os vídeos dele. Quando houver duas versões da mesma aula, fique com a mais nova.",
+    "nv": 2,
+    "sig": "DE Zoomcamp",
+    "m": "pipe",
+    "d": "Engenharia de dados na prática: Docker, Postgres e Terraform, orquestração de pipelines, data warehouse, dbt, Spark e streaming com Kafka."
    }
+  ],
+  "pt": "Pipeline diário de dados públicos",
+  "tags": [
+   "Pipelines",
+   "Orquestração",
+   "Docker",
+   "SQL"
   ]
  },
  {
@@ -686,8 +847,19 @@ const TRILHA = [
      "Monitoramento de modelos",
      "Testes e CI/CD"
     ],
-    "x": "São 43 vídeos. Marque cada módulo quando terminar os vídeos dele. A maior parte foi gravada em 2022, e as ferramentas continuam as mais usadas. A aula de streaming na AWS é opcional."
+    "x": "São 43 vídeos. Marque cada módulo quando terminar os vídeos dele. A maior parte foi gravada em 2022, e as ferramentas continuam as mais usadas. A aula de streaming na AWS é opcional.",
+    "nv": 2,
+    "sig": "MLOps Zoomcamp",
+    "m": "box",
+    "d": "Como manter um modelo no ar: registrar experimentos com MLflow, orquestrar o treino, servir por API com Docker, monitorar e automatizar com CI/CD."
    }
+  ],
+  "pt": "Modelo monitorado em produção",
+  "tags": [
+   "MLflow",
+   "Docker",
+   "API",
+   "Monitoramento"
   ]
  },
  {
@@ -739,8 +911,19 @@ const TRILHA = [
      "Avaliação",
      "Pós-treino e alinhamento"
     ],
-    "x": "O curso mais difícil da trilha. Os trabalhos de Stanford pedem muito código e GPU alugada por hora, então comece assistindo e teste em escala pequena."
+    "x": "O curso mais difícil da trilha. Os trabalhos de Stanford pedem muito código e GPU alugada por hora, então comece assistindo e teste em escala pequena.",
+    "nv": 3,
+    "sig": "CS336",
+    "m": "chip",
+    "d": "Construir um LLM do zero em Stanford: tokenização, arquitetura, GPUs, paralelismo, leis de escala, inferência, dados, pós-treino e alinhamento."
    }
+  ],
+  "pt": "Um LLM pequeno treinado do zero",
+  "tags": [
+   "PyTorch",
+   "Tokenização",
+   "GPU",
+   "Relatório"
   ]
  },
  {
@@ -753,7 +936,13 @@ const TRILHA = [
   "g": "Construir agentes que usam ferramentas e funcionam em produção, com os riscos sob controle.",
   "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente feito com LangGraph que usa o assistente da LGPD e uma ferramenta, no ar na mesma conta da AWS com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês. Mantenha o alerta de gasto ligado e desligue os recursos quando terminar de gravar.",
   "pre": "Tudo o que veio antes, principalmente as etapas 6, 7 e 9.",
-  "ex": [{"t": "Claude Agent SDK", "u": "https://code.claude.com/docs/en/agent-sdk/overview", "d": "documentação oficial para construir agentes em Python ou TypeScript. O uso é pago pela API."}],
+  "ex": [
+   {
+    "t": "Claude Agent SDK",
+    "u": "https://code.claude.com/docs/en/agent-sdk/overview",
+    "d": "documentação oficial para construir agentes em Python ou TypeScript. O uso é pago pela API."
+   }
+  ],
   "gh": "",
   "c": [
    {
@@ -785,8 +974,20 @@ const TRILHA = [
      "Agentes em produção",
      "Riscos e segurança"
     ],
-    "x": "A lista segue o programa do curso. Se alguma aula não estiver na playlist, marque mesmo assim para fechar o curso."
+    "x": "A lista segue o programa do curso. Se alguma aula não estiver na playlist, marque mesmo assim para fechar o curso.",
+    "nv": 3,
+    "sig": "Agentic AI",
+    "m": "agent",
+    "d": "Agentes de IA do protótipo à produção, com pesquisadores e empresas: como treinar, avaliar, combinar vários agentes e proteger sistemas agênticos."
    }
+  ],
+  "pt": "Agente de ponta a ponta",
+  "tags": [
+   "LangGraph",
+   "AWS",
+   "Avaliação",
+   "Monitoramento",
+   "Vídeo"
   ]
  }
 ];

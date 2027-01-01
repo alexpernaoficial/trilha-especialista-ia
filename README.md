@@ -7,6 +7,10 @@ A trilha segue a ordem teoria antes da prática: começa pela base de computaç�
 ## O que o site faz
 
 - Mostra a trilha como uma linha de metrô: cada etapa é uma estação que se acende conforme o progresso.
+- Dá a cada curso uma capa desenhada pelo próprio site, uma descrição curta, o nível, as horas de vídeo e um botão para assistir.
+- Mostra, por etapa e no total, as horas de vídeo e o tempo de estudo estimado (de 2 a 3 vezes o vídeo, com exercícios e o projeto).
+- Apresenta o projeto de cada etapa como um cartão, com o nome, o que entregar e as ferramentas usadas.
+- Lista todos os cursos num catálogo com filtros por nível, duração do vídeo e situação.
 - Deixa marcar cada aula assistida e cada projeto entregue.
 - Calcula a porcentagem de cada curso, de cada etapa e da trilha toda.
 - Mostra qual é a próxima aula.
@@ -38,6 +42,8 @@ Tudo o que é conteúdo está em `js/dados.js`:
 - `PERIODO`: o intervalo de datas que aparece no topo.
 - `TRILHA`: as etapas, os cursos, as aulas, os links e os projetos.
 - `pre`, em cada etapa: o que estudar antes dela.
+- `pt` e `tags`, em cada etapa: o nome do projeto e as ferramentas que ele usa.
+- `d`, `nv`, `sig` e `m`, em cada curso: a descrição curta, o nível (1 a 3), o texto e o desenho da capa.
 - `gh`, em cada etapa: o link do seu projeto no GitHub. Deixe vazio até terminar; quando preencher, aparece o botão "Ver meu projeto no GitHub".
 
 Ao mudar a lista de aulas de um curso, mantenha o `id` do curso para não perder o que já foi marcado.
@@ -48,7 +54,8 @@ Ao mudar a lista de aulas de um curso, mantenha o `id` do curso para não perder
 index.html       a página
 css/estilo.css   o visual, com tema claro e escuro
 js/dados.js      a trilha (etapas, cursos, aulas e projetos)
-js/app.js        progresso, mapa, backup e certificados
+js/capas.js      as capas desenhadas de cada curso
+js/app.js        progresso, mapa, filtros, backup e certificados
 ```
 
 ## Tecnologias

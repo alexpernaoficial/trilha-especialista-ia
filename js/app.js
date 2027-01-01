@@ -15,6 +15,15 @@ const etCount = t => { let a = 0, b = 0; t.c.forEach(c => { a += got(c.id); b +=
 const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const mesAno = s => { const [y, m] = s.split("-").map(Number); return MES[m - 1] + " " + y; };
+const NIVEL = ["", "Iniciante", "Intermediário", "Avançado"];
+const hh = h => (Math.round(h * 10) / 10).toLocaleString("pt-BR") + " h";
+const est = h => Math.round(h * 2).toLocaleString("pt-BR") + " a " + Math.round(h * 3).toLocaleString("pt-BR") + " h";
+const hEt = t => t.c.reduce((s, c) => s + (c.h || 0), 0);
+const hTot = () => TRILHA.reduce((s, t) => s + hEt(t), 0);
+const durC = h => h <= 5 ? 1 : h <= 20 ? 2 : 3;
+const mesesEt = i => { const a = TRILHA[i].ini.split("-").map(Number); let b; if (TRILHA[i + 1]) b = TRILHA[i + 1].ini.split("-").map(Number); else { const m = PERIODO.match(/a (\S+) de (\d{4})$/); b = m ? [+m[2], MESES.indexOf(m[1]) + 2] : [a[0], a[1] + 3]; } return (b[0] - a[0]) * 12 + b[1] - a[1]; };
+const botaoCurso = c => c.u ? `<a class="btn ir" href="${esc(c.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg>${c.u.includes("youtu") ? "Assistir no YouTube" : "Abrir o curso"}</a>` : "";
+const icoProj = n => `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="${FASE_COR(n)}" opacity=".16" stroke="${FASE_COR(n)}" stroke-width="2"/><path d="M15 17 l-6 7 6 7 M33 17 l6 7 -6 7 M27 13 l-6 22" fill="none" stroke="${FASE_COR(n)}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function clean(o) {
   const out = { v: 1, done: {}, fim: {}, proj: {}, nome: typeof o.nome === "string" ? o.nome.slice(0, 120) : S.nome };
@@ -43,16 +52,21 @@ function render() {
     <span class="pct" data-tp="${t.n}">0%</span>
     <div class="bar" data-tb="${t.n}"><em style="width:0"></em></div>
     <p class="obj">${esc(t.g)}</p>
+    <dl class="carga"><div><dt>Vídeo</dt><dd>${hh(hEt(t))}</dd></div><div><dt>Estudo estimado</dt><dd>${est(hEt(t))}</dd></div><div><dt>Período</dt><dd>${mesesEt(t.n - 1)} meses</dd></div></dl>
     ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
     ${t.ex ? `<div class="pre"><b>Extra opcional:</b><ul class="ex">${t.ex.map(e => `<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>: ${esc(e.d)}</li>`).join("")}</ul></div>` : ""}
    </aside>
    <div class="cursos">
     ${t.c.map((c, ci) => `
     <article class="curso" id="curso-${c.id}">
-     <p class="cn">Curso ${ci + 1} de ${t.c.length}</p>
+     ${c.u ? `<a class="capa-l" href="${esc(c.u)}" target="_blank" rel="noopener" tabindex="-1">${capa(c, t.n)}</a>` : capa(c, t.n)}
+     <div class="cc">
+     <p class="cn">Curso ${ci + 1} de ${t.c.length}${c.nv ? ` <span class="nv nv${c.nv}">${NIVEL[c.nv]}</span>` : ""}</p>
      <div class="ch"><h3>${esc(c.t)}</h3><span class="num" data-cp="${c.id}">0%</span></div>
-     <p class="meta">${esc(c.i)} · ${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}${c.h ? ` · cerca de ${String(c.h).replace(".", ",")}h` : ""}${c.u ? ` · <a href="${esc(c.u)}" target="_blank" rel="noopener">${c.u.includes("youtu") ? "Abrir no YouTube" : "Abrir o curso"}</a>` : ""}</p>
+     ${c.d ? `<p class="desc">${esc(c.d)}</p>` : ""}
+     <ul class="fatos"><li>${esc(c.i)}</li><li>${c.l.length} ${c.l.length > 1 ? "aulas" : "aula"}</li>${c.h ? `<li>${hh(c.h)} de vídeo</li><li>${est(c.h)} de estudo</li>` : ""}</ul>
      <div class="bar" data-cb="${c.id}"><em style="width:0"></em></div>
+     <div class="irl">${botaoCurso(c)}</div>
      <details data-d="${c.id}">
       <summary>Aulas</summary>
       <ul class="aulas">${c.l.map((l, k) => `<li><label class="chk" data-li="${c.id}:${k}"><input type="checkbox" data-c="${c.id}" data-k="${k}"><span>${esc(l)}</span></label></li>`).join("")}</ul>
@@ -60,11 +74,20 @@ function render() {
      </details>
      <div class="acoes" data-ca="${c.id}"></div>
      <div class="cert" data-cx="${c.id}"></div>
+     </div>
     </article>`).join("")}
-    <div class="proj"><label class="chk"><input type="checkbox" data-p="${t.id}"><span><b>Projeto ${t.id === "final" ? "final" : "da etapa"}:</b> ${esc(t.p)}</span></label>${t.gh ? `<a class="ver" href="${esc(t.gh)}" target="_blank" rel="noopener">Ver meu projeto no GitHub</a>` : ""}</div>
+    <div class="proj" style="--k:${FASE_COR(t.n)}">
+     <div class="pj-top">${icoProj(t.n)}<div><p class="pj-etq">${t.id === "final" ? "Projeto final da trilha" : "Projeto da etapa " + t.n}</p><h3>${esc(t.pt || "Projeto")}</h3></div></div>
+     <p class="pj-d">${esc(t.p)}</p>
+     ${t.tags ? `<p class="pj-usa">Você vai usar</p><ul class="tags">${t.tags.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+     <label class="chk pj-chk"><input type="checkbox" data-p="${t.id}"><span>Projeto entregue e publicado no GitHub</span></label>${t.gh ? `<a class="ver" href="${esc(t.gh)}" target="_blank" rel="noopener">Ver meu projeto no GitHub</a>` : ""}
+    </div>
    </div>
   </section>`).join("");
-  $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}"><p>Etapa ${t.n} · ${esc(c.i)}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></article>`).join("")).join("");
+  $("certs").innerHTML = TRILHA.map(t => t.c.map(c => `<article data-cl="${c.id}" data-nv="${c.nv || ""}" data-dur="${c.h ? durC(c.h) : ""}">${capa(c, t.n)}<div class="cc"><p>Etapa ${t.n} · ${esc(c.i)}${c.nv ? ` · ${NIVEL[c.nv]}` : ""}${c.h ? ` · ${hh(c.h)}` : ""}</p><h3>${esc(c.t)}</h3><div class="bar" data-cbl="${c.id}"><em style="width:0"></em></div><p data-cst="${c.id}"></p><div data-cbt="${c.id}"></div></div></article>`).join("")).join("");
+  const H = hTot(), mx = Math.max(...TRILHA.map(hEt)) * 3;
+  $("carga").textContent = `Carga total: ${hh(H)} de vídeo e ${est(H)} de estudo com exercícios e projetos, uma estimativa.`;
+  $("horas").innerHTML = TRILHA.map(t => { const v = hEt(t); return `<li><a href="#etapa-${t.n}"><span class="hn">${t.n}</span><span class="hs">${esc(t.s)}</span></a><div class="htr"><i class="hv" style="width:${v / mx * 100}%;background:${FASE_COR(t.n)}"></i><i class="he" style="width:${v * 2 / mx * 100}%;background:${FASE_COR(t.n)}"></i></div><span class="hl">${hh(v)} de vídeo · ${est(v)} de estudo</span></li>`; }).join("");
   const nc = TRILHA.reduce((s, t) => s + t.c.length, 0);
   $("autor").hidden = !AUTOR; if (AUTOR) $("autor").textContent = "Trilha de estudos de " + AUTOR;
   document.querySelector(".lead").textContent = `${TRILHA.length} etapas, ${nc} cursos e ${TRILHA.length} projetos práticos, ${PERIODO}. Aulas de universidades e canais de referência, marcadas uma a uma.`;
@@ -96,7 +119,7 @@ function update() {
       const cbl = document.querySelector(`[data-cbl="${c.id}"]`); cbl.firstElementChild.style.width = p2 + "%"; cbl.classList.toggle("ok", livre);
       document.querySelector(`[data-cst="${c.id}"]`).textContent = livre ? "Concluído em " + dataExt(S.fim[c.id]) : p2 + "% · " + (falta === 1 ? "falta 1 aula" : "faltam " + falta + " aulas");
       const cbt = document.querySelector(`[data-cbt="${c.id}"]`), wb = livre ? "y" : "n";
-      if (cbt.dataset.st !== wb) { cbt.dataset.st = wb; cbt.innerHTML = livre ? `<button class="btn" type="button" data-cert="${c.id}">Gerar certificado</button>` : `<a class="btn linha" style="display:inline-grid;place-items:center;text-decoration:none" href="#curso-${c.id}">Ir para o curso</a>`; }
+      if (cbt.dataset.st !== wb) { cbt.dataset.st = wb; cbt.innerHTML = livre ? `<button class="btn" type="button" data-cert="${c.id}">Gerar certificado</button>` : `<a class="btn linha" style="display:inline-grid;place-items:center;text-decoration:none" href="#curso-${c.id}">Ver na trilha</a>`; }
     });
   });
   $("sTot").textContent = pct(A, B) + "%";
@@ -112,7 +135,25 @@ function update() {
   if (nx) { $("proxT").textContent = nx.c.t + ": " + nx.c.l[nx.k]; $("proxB").hidden = false; }
   else { $("proxT").textContent = "Todas as aulas assistidas. Parabéns!"; $("proxB").hidden = true; }
   drawMap();
+  filtrar();
 }
+const F = { nv: "", dur: "", st: "" };
+function filtrar() {
+  let n = 0;
+  document.querySelectorAll("#certs article").forEach(a => {
+    const c = C[a.dataset.cl], g = got(c.id), st = g === 0 ? "0" : g === c.l.length ? "2" : "1";
+    const ok = (!F.nv || a.dataset.nv === F.nv) && (!F.dur || a.dataset.dur === F.dur) && (!F.st || st === F.st);
+    a.hidden = !ok; if (ok) n++;
+  });
+  const tot = todos().length;
+  $("fN").textContent = n === tot ? "Mostrando os " + tot + " cursos." : n === 0 ? "Nenhum curso com esses filtros." : "Mostrando " + n + " de " + tot + " cursos.";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-f] button"); if (!b) return;
+  const g = b.parentElement; F[g.dataset.f] = b.dataset.v;
+  g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  filtrar();
+});
 function proxima() { for (const t of TRILHA) for (const c of t.c) { const s = new Set(S.done[c.id] || []); for (let k = 0; k < c.l.length; k++) if (!s.has(k)) return { c, k }; } return null; }
 
 const SELO = on => `<svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 26 L9 38 L15 35 L18 39 L21 28 Z M27 26 L31 38 L25 35 L22 39 L19 28 Z" fill="${on ? "#2fa56c" : "#3a3f4c"}"/><circle cx="20" cy="17" r="13" fill="${on ? "#4fd894" : "#272b36"}"/><circle cx="20" cy="17" r="9" fill="none" stroke="${on ? "#06140c" : "#5b6170"}" stroke-width="2"/>${on ? '<path d="M15.5 17.2 L18.8 20.4 L24.8 13.8" fill="none" stroke="#06140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="16.5" y="16" width="7" height="6" rx="1" fill="#5b6170"/><path d="M17.8 16 V14 a2.2 2.2 0 0 1 4.4 0 V16" fill="none" stroke="#5b6170" stroke-width="1.6"/>'}</svg>`;
