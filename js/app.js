@@ -44,6 +44,7 @@ function render() {
     <div class="bar" data-tb="${t.n}"><em style="width:0"></em></div>
     <p class="obj">${esc(t.g)}</p>
     ${t.pre ? `<p class="pre"><b>Antes desta etapa:</b> ${esc(t.pre)}</p>` : ""}
+    ${t.ex ? `<div class="pre"><b>Extra opcional:</b><ul class="ex">${t.ex.map(e => `<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a>: ${esc(e.d)}</li>`).join("")}</ul></div>` : ""}
    </aside>
    <div class="cursos">
     ${t.c.map((c, ci) => `

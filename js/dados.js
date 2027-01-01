@@ -553,6 +553,7 @@ const TRILHA = [
   "g": "Construir um app que responde com base em documentos e provar, com números, que ele acerta.",
   "p": "Um assistente no ar que responde dúvidas sobre a LGPD citando o artigo da lei, feito com LangChain e LangGraph e publicado na AWS, com o Bedrock como modelo. Tem 50 perguntas de teste, um juiz com LLM e um painel com a taxa de acerto. A nuvem pode gerar custo: antes de começar, crie um alerta de gasto na conta e desligue o que não estiver usando.",
   "pre": "A teoria da etapa 6, o Docker da etapa 4 e o básico da AWS que você estuda em paralelo desde a etapa 4.",
+  "ex": [{"t": "Claude Platform 101", "u": "https://academy.claude.com/courses/claude-platform-101", "d": "curso grátis da Claude Academy, da primeira chamada à API até um agente. Para programar junto, a API cobra pelo uso."}, {"t": "Build an MCP server", "u": "https://academy.claude.com/courses/build-an-mcp-server", "d": "curso grátis da Claude Academy sobre como ligar o Claude a outros sistemas com MCP."}, {"t": "Documentação da API do Claude", "u": "https://platform.claude.com/docs/en/get-started", "d": "os primeiros passos oficiais para usar a API."}, {"t": "Documentação do MCP", "u": "https://modelcontextprotocol.io/docs/getting-started/intro", "d": "o que é o MCP e como montar servidores e clientes."}],
   "gh": "",
   "c": [
    {
@@ -752,6 +753,7 @@ const TRILHA = [
   "g": "Construir agentes que usam ferramentas e funcionam em produção, com os riscos sob controle.",
   "p": "Um trabalho de Forward Deployed Engineer de ponta a ponta: um cliente inventado, o problema em uma página, um agente feito com LangGraph que usa o assistente da LGPD e uma ferramenta, no ar na mesma conta da AWS com monitoramento e avaliação, e um vídeo de 5 minutos em português e em inglês. Mantenha o alerta de gasto ligado e desligue os recursos quando terminar de gravar.",
   "pre": "Tudo o que veio antes, principalmente as etapas 6, 7 e 9.",
+  "ex": [{"t": "Claude Agent SDK", "u": "https://code.claude.com/docs/en/agent-sdk/overview", "d": "documentação oficial para construir agentes em Python ou TypeScript. O uso é pago pela API."}],
   "gh": "",
   "c": [
    {

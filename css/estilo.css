@@ -147,6 +147,8 @@ footer p{margin:0 0 6px;max-width:80ch}
 .antes ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:80ch}
 .antes b,.pre b{font-family:"Space Grotesk",sans-serif;font-weight:600}
 .pre{margin:10px 0 0;font-size:14px;color:var(--soft);max-width:60ch}
+.ex{margin:6px 0 0;padding-left:18px}
+.ex li{margin:4px 0}
 .proj .ver{display:inline-block;margin-top:10px;font-weight:600}
 
 .final{margin-top:20px;background:var(--zone);border:1px solid var(--line);border-top:4px solid var(--cobalt-ink);border-radius:6px;padding:18px 20px;display:grid;gap:10px}
