@@ -941,6 +941,16 @@ const TRILHA = [
     "t": "Claude Agent SDK",
     "u": "https://code.claude.com/docs/en/agent-sdk/overview",
     "d": "documentação oficial para construir agentes em Python ou TypeScript. O uso é pago pela API."
+   },
+   {
+    "t": "Understanding Quantum Information and Computation",
+    "u": "https://www.youtube.com/playlist?list=PLOFEBzvs-VvqKKMXX4vbi4EB1uaErFMSO",
+    "d": "curso grátis de computação quântica do canal Qiskit, da IBM, com John Watrous, para janeiro de 2028, depois da trilha. São 16 aulas, cerca de 15,5 h de vídeo, em inglês com legenda traduzida. Usa bastante álgebra linear e não entra na carga horária, na porcentagem nem no certificado final."
+   },
+   {
+    "t": "Projeto opcional: rede neural que corrige erros quânticos",
+    "u": "https://pypi.org/project/stim/",
+    "d": "junto com o curso, em janeiro de 2028. Você gera erros simulados num código de correção com o Stim, uma biblioteca gratuita que simula circuitos quânticos, treina uma rede neural pequena com PyTorch para escolher a correção e compara o acerto com um decodificador clássico. Publique no GitHub com os gráficos e um README. Não conta nos 11 projetos."
    }
   ],
   "gh": "",
